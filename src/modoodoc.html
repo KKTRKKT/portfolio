@@ -12,12 +12,13 @@
 <meta property="og:title" content="이성현 · Problem Solver 지원 포트폴리오" />
 <meta property="og:description" content="런크크 Google Play 출시, SI 백엔드 5년 9개월, AI 개발 절차 설계." />
 <meta property="og:locale" content="ko_KR" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 
+@font-face { font-family: "MaruBuri"; src: url("fonts/MaruBuri-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MaruBuri"; src: url("fonts/MaruBuri-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "NanumSquareNeo"; src: url("fonts/NanumSquareNeo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "NanumSquareNeo"; src: url("fonts/NanumSquareNeo-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 /* ── tokens ─────────────────────────────────────────────── */
 :root {
   --bg: #F5F5F4;
@@ -42,8 +43,8 @@
   --cta-fg: #fff;
   --cta-btn-fg: #111111;
   --hl: transparent;
-  --f: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --serif: "Hahmlet", "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  --f: "NanumSquareNeo", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "MaruBuri", "Noto Serif KR", "AppleMyungjo", serif;
   --mono: var(--f);
   --r-tag: 4px; --r-btn: 6px; --r-card: 8px; --r-band: 8px;
   --sh-open: none;
@@ -437,11 +438,12 @@ section > .sec-h { top: 88px; }
 .p-sub:first-child { margin-top: 0; }
 .cta-band { margin-top: 80px; }
 
-/* ── type: Hahmlet for titles, IBM Plex Sans KR for everything else ── */
-.intro-hero .name, .sec-h h2, .p-t b, .p-sub, .sk-n, .case h5, .cta-band h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
+/* ── type: MaruBuri for titles, NanumSquareNeo for everything else ── */
+.intro-hero .name, .sec-h h2, .p-t b, .p-sub, .sk-n, .case h5, .cta-band h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; }
+.statement { font-family: var(--serif); }
 .intro-hero .name { font-weight: 700; }
 .timeline small, .facts dd small, .cta-band .addr, .date { font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.statement { font-weight: 300; }
+.statement { font-weight: 400; }
 
 @media (max-width: 960px) {
   .top .menu-btn { display: inline-flex; width: 44px; padding: 0; }
