@@ -21,7 +21,7 @@
 
 /* ── tokens ─────────────────────────────────────────────── */
 :root {
-  --bg: #FFFFFF;
+  --bg: #F5F5F4;
   --paper: #FFFFFF;
   --tint: #F5F5F5;
   --line: #E6E6E6;
@@ -38,7 +38,7 @@
   --coral-ink: #B42C16;
   --coral-soft: #FBE9E5;
   --chart: #D7361C;
-  --bar-bg: rgba(255,255,255,.92);
+  --bar-bg: rgba(245,245,244,.92);
   --cta-bg: #111111;
   --cta-fg: #fff;
   --cta-btn-fg: #111111;
@@ -336,6 +336,41 @@ footer a:hover { color: var(--brand-ink); }
 .toast.fail .bad { display: block; }
 
 /* responsive */
+/* ── editorial layer: big type, no boxes, device frames ──── */
+section { padding-top: 112px; }
+.sec-h h2 { font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.035em; }
+.hero { padding: 80px 0 24px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.hero h1 { font-size: 48px; line-height: 60px; font-weight: 800; letter-spacing: -.04em; }
+.tech-why { font-size: 15px; line-height: 24px; color: var(--body); }
+.tech-why b { color: var(--ink); margin-right: 8px; }
+.intro { font-size: 20px; line-height: 32px; color: var(--body); max-width: 28em; }
+.product { background: transparent; border: 0; padding: 0; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+.product img { width: 220px; border: 7px solid #111; border-radius: 30px; box-shadow: 0 24px 48px -28px rgba(0,0,0,.45); }
+.projects { gap: 0; }
+.proj, .proj:hover, .proj.open { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
+.proj + .proj { margin-top: 48px; }
+.p-btn { padding: 24px 0; border-radius: 0; }
+.p-t { gap: 6px; }
+.p-t b { font-size: 32px; line-height: 40px; font-weight: 800; letter-spacing: -.035em; }
+.p-btn:hover .p-t b { color: var(--ink); }
+.p-hit b { font-size: 17px; color: var(--ink); }
+.p-inner { margin: 0; padding: 8px 0 24px; border-top: 0; gap: 32px; }
+.kv { gap: 16px; }
+.kv div { grid-template-columns: 112px minmax(0, 1fr); }
+.kv dt { font-size: 16px; font-weight: 700; color: var(--ink); }
+.shots img { border: 6px solid #111; border-radius: 24px; background: #111; }
+.zoom:hover img { border-color: #111; }
+.shots.wide img { border: 1px solid var(--line-strong); border-radius: 6px; background: var(--paper); }
+.zoom:hover .wide img, .shots.wide .zoom:hover img { border-color: var(--ink); }
+.stack-tags li { background: #E9E9E7; }
+.cases { gap: 0; }
+.case { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 24px 0 0; }
+.case h3 { font-size: 24px; line-height: 34px; font-weight: 800; letter-spacing: -.03em; }
+.case dl div:last-child { background: transparent; padding-bottom: 0; }
+.case dl div:last-child dt { color: var(--brand); }
+.arch-edge, .arch-env, .cost-plot { background: var(--paper); }
+.cta-band { border-radius: 0; }
+
 @media (max-width: 960px) {
   .top .menu-btn { display: inline-flex; width: 44px; padding: 0; }
   .js .top nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 32px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -417,6 +452,20 @@ footer a:hover { color: var(--brand-ink); }
   .shots.wide img { width: 100%; }
   .proj, .case { break-inside: avoid; }
 }
+@media (max-width: 720px) {
+  section { padding-top: 80px; }
+  .sec-h h2 { font-size: 28px; line-height: 36px; }
+  .hero h1 { font-size: 34px; line-height: 44px; }
+  .intro { font-size: 17px; line-height: 28px; }
+  .product { grid-template-columns: 140px minmax(0, 1fr); gap: 20px; }
+  .product img { width: 140px; border-width: 5px; border-radius: 22px; }
+  .p-t b { font-size: 24px; line-height: 32px; }
+  .kv div { grid-template-columns: 1fr; gap: 2px; }
+  .case h3 { font-size: 20px; line-height: 30px; }
+  .p-btn { padding: 20px 0; }
+  .p-inner { margin: 0; }
+}
+.product dd a { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -520,6 +569,7 @@ footer a:hover { color: var(--brand-ink); }
           <div class="p-links">
             <a class="btn" href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">Google Play에서 보기<svg class="ic out" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
+          <p class="tech-why"><b>사용 기술</b>AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Java 21, Spring Boot</li><li>PostgreSQL, Redis</li><li>WebSocket</li><li>Kotlin, Compose, Wear OS</li><li>FastAPI (AI)</li><li>Docker Compose, Nginx</li><li>GitLab CI/CD</li><li>Claude Code, Codex</li></ul>
         </div></div></div>
       </article>
@@ -570,6 +620,7 @@ footer a:hover { color: var(--brand-ink); }
               <li><figure><button class="zoom" type="button" aria-label="리더보드 화면 크게 보기"><img src="images/coip/leaderboard.webp" srcset="images/coip/leaderboard.webp 880w, images/coip/full/leaderboard.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="리더보드 화면. 1~3위 시상대와 수익률 순위 목록" /></button><figcaption><b>리더보드</b><span>기간별 수익률 순위를 집계해 보여 줍니다.</span></figcaption></figure></li>
             </ul>
           </div>
+          <p class="tech-why"><b>사용 기술</b>AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Django 5.2, DRF</li><li>Channels (ASGI)</li><li>PostgreSQL 16, PgBouncer</li><li>Redis, Celery</li><li>GKE</li><li>Jenkins, Kaniko, Trivy</li></ul>
         </div></div></div>
       </article>
