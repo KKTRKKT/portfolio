@@ -16,10 +16,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 
-@font-face { font-family: "GmarketSans"; src: url("fonts/GmarketSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "LINESeedKR"; src: url("fonts/LINESeedKR-Rg.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LINESeedKR"; src: url("fonts/LINESeedKR-Bd.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 /* ── tokens ─────────────────────────────────────────────── */
 :root {
   --bg: #FFFFFF;
@@ -44,8 +42,8 @@
   --cta-fg: #fff;
   --cta-btn-fg: #111111;
   --hl: transparent;
-  --f: "Spoqa Han Sans Neo", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --serif: "GmarketSans", "Spoqa Han Sans Neo", sans-serif;
+  --f: "LINESeedKR", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "LINESeedKR", -apple-system, "Apple SD Gothic Neo", sans-serif;
   --mono: var(--f);
   --r-tag: 4px; --r-btn: 6px; --r-card: 8px; --r-band: 8px;
   --sh-open: none;
@@ -464,7 +462,7 @@ section > .sec-h { top: 88px; }
 .p-sub:first-child { margin-top: 0; }
 .cta-band { margin-top: 80px; }
 
-/* ── type: Gmarket Sans for titles, Spoqa Han Sans Neo for everything else ── */
+/* ── type: LINE Seed Sans KR throughout, weight carries the hierarchy ── */
 .intro-hero .name, .sec-h h2, .p-t b, .p-sub, .sk-n, .case h5, .cta-band h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; }
 .statement { font-family: var(--f); }
 .intro-hero .name { font-weight: 700; }
