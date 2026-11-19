@@ -420,6 +420,13 @@ section > .sec-h { grid-column: 1; grid-row: 1 / span 20; margin: 0; position: s
 .arch-svg .tl { text-anchor: start; font-size: 12px; font-weight: 700; fill: #333; }
 .feat-desc { font-size: 15px; line-height: 24px; color: var(--muted); margin-top: -4px; }
 .case + .case { margin-top: 28px; }
+.feat { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 24px; }
+.feat thead th { text-align: left; font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
+.feat tbody th, .feat td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); color: var(--body); font-weight: 400; }
+.feat tbody th { width: 22%; }
+.feat tbody th b { display: block; font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.feat tbody th span { display: block; margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.feat td:last-child { color: var(--ink); }
 /* ── lines: almost none; whitespace and weight do the separating ── */
 .p-sub { margin: 8px 0 -12px; font-size: 18px; line-height: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .p-sub:first-child { margin-top: 0; }
@@ -561,7 +568,7 @@ section > .sec-h { top: 88px; }
   .p-inner { margin: 0; }
 }
 .product dd a { white-space: nowrap; }
-@media (max-width: 720px) { .skills { grid-template-columns: 1fr; gap: 24px; } .case { padding: 0; } .case dl div + div, .case dl div:last-child { border-top: 0; padding: 12px 0 0; } }
+@media (max-width: 720px) { .feat thead { display: none; } .feat tbody th { width: auto; } .feat, .feat tbody, .feat tr, .feat th, .feat td { display: block; width: auto; } .feat tr { padding: 14px 0; border-bottom: 1px solid var(--line); } .feat tbody th, .feat td { border: 0; padding: 4px 0; } .feat td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--muted); } .skills { grid-template-columns: 1fr; gap: 24px; } .case { padding: 0; } .case dl div + div, .case dl div:last-child { border-top: 0; padding: 12px 0 0; } }
 </style>
 </head>
 <body>
@@ -708,21 +715,10 @@ section > .sec-h { top: 88px; }
           <p class="tech-why">팀에 Spring 개발자가 4명 이상이라 서버는 Spring Boot로 선택했습니다. AI 서버 기술은 AI 팀이 정했고, 팀에 Android 개발자는 없었습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Java 21, Spring Boot</li><li>PostgreSQL, Redis</li><li>WebSocket</li><li>Kotlin, Compose, Wear OS</li><li>FastAPI (AI)</li><li>Docker Compose, Nginx</li><li>GitLab CI/CD</li><li>Claude Code, Codex</li></ul>
           <h4 class="p-sub">핵심 기능</h4>
-          <div class="case">
-            <h5>실시간 배틀런</h5>
-            <p class="feat-desc">같은 티어 러너와 1:1로 달리며, 거리 차이를 트랙 위 아바타로 보여 줍니다.</p>
-            <dl><div><dt>문제</dt><dd>직접 테스트했을 때 상대 아바타가 트랙 가운데에서 갑자기 나타나고, 움직임도 끊겼습니다.</dd></div><div><dt>고친 방법</dt><dd>상대 위치 쪽 트랙 가장자리에서 등장하게 하고, 출발 전 아바타를 미리 합성하도록 6회 수정했습니다.</dd></div><div><dt>결과</dt><dd>에뮬레이터 녹화로 상대 아바타가 등장하는 위치와 움직임을 확인했습니다.</dd></div></dl>
-          </div>
-          <div class="case">
-            <h5>크루런</h5>
-            <p class="feat-desc">크루원들이 함께 출발해 달리는 기능입니다.</p>
-            <dl><div><dt>문제</dt><dd>직접 써 보니 크루런을 만들어도 크루원이 바로 알 수 없었고, 대기실과 결과도 바로 갱신되지 않았습니다.</dd></div><div><dt>고친 방법</dt><dd>실시간 신호로 갱신하고 연결이 끊기면 3초마다 다시 조회하게 했습니다. 전원 준비 시 자동 출발도 제안해 넣었습니다.</dd></div><div><dt>결과</dt><dd>크루런의 전체 흐름을 자동 시험(e2e)으로 확인했습니다.</dd></div></dl>
-          </div>
-          <div class="case">
-            <h5>셀카 아바타</h5>
-            <p class="feat-desc">셀카로 만든 얼굴에 러닝량에 따라 그을림이 생기는 기능입니다.</p>
-            <dl><div><dt>문제</dt><dd>셀카 얼굴은 한 장짜리 그림이라 색을 씌우면 피부뿐 아니라 머리카락과 눈까지 어두워졌습니다.</dd></div><div><dt>고친 방법</dt><dd>얼굴을 피부, 눈, 헤어 층으로 나누고, 피부 층에만 몸과 같은 색 보정을 적용하자고 제안했습니다.</dd></div><div><dt>결과</dt><dd>러닝량 0, 50, 100에서 피부 픽셀만 어두워지는지 자동 시험으로 확인하고, 프로필과 랭킹에도 같은 규칙을 적용했습니다.</dd></div></dl>
-          </div>
+          <div class="feat-wrap"><table class="feat">
+            <thead><tr><th scope="col">기능</th><th scope="col">문제</th><th scope="col">고친 방법</th><th scope="col">결과</th></tr></thead>
+            <tbody><tr><th scope="row"><b>실시간 배틀런</b><span>같은 티어 러너와 1:1로 달리며, 거리 차이를 트랙 위 아바타로 보여 줍니다.</span></th><td data-label="문제">직접 테스트했을 때 상대 아바타가 트랙 가운데에서 갑자기 나타나고, 움직임도 끊겼습니다.</td><td data-label="고친 방법">상대 위치 쪽 트랙 가장자리에서 등장하게 하고, 출발 전 아바타를 미리 합성하도록 6회 수정했습니다.</td><td data-label="결과">에뮬레이터 녹화로 상대 아바타가 등장하는 위치와 움직임을 확인했습니다.</td></tr><tr><th scope="row"><b>크루런</b><span>크루원들이 함께 출발해 달리는 기능입니다.</span></th><td data-label="문제">직접 써 보니 크루런을 만들어도 크루원이 바로 알 수 없었고, 대기실과 결과도 바로 갱신되지 않았습니다.</td><td data-label="고친 방법">실시간 신호로 갱신하고 연결이 끊기면 3초마다 다시 조회하게 했습니다. 전원 준비 시 자동 출발도 제안해 넣었습니다.</td><td data-label="결과">크루런의 전체 흐름을 자동 시험(e2e)으로 확인했습니다.</td></tr><tr><th scope="row"><b>셀카 아바타</b><span>셀카로 만든 얼굴에 러닝량에 따라 그을림이 생기는 기능입니다.</span></th><td data-label="문제">셀카 얼굴은 한 장짜리 그림이라 색을 씌우면 피부뿐 아니라 머리카락과 눈까지 어두워졌습니다.</td><td data-label="고친 방법">얼굴을 피부, 눈, 헤어 층으로 나누고, 피부 층에만 몸과 같은 색 보정을 적용하자고 제안했습니다.</td><td data-label="결과">러닝량 0, 50, 100에서 피부 픽셀만 어두워지는지 자동 시험으로 확인하고, 프로필과 랭킹에도 같은 규칙을 적용했습니다.</td></tr></tbody>
+          </table></div>
         </div></div></div>
       </article>
 
@@ -785,21 +781,10 @@ section > .sec-h { top: 88px; }
           <p class="tech-why">일정이 빠듯한 점을 고려해 SSAFY에서 배운 기술과 미리 공부해 둔 기술 중에서 프로젝트에 사용할 기술을 골랐습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Django 5.2, DRF</li><li>Channels (ASGI)</li><li>PostgreSQL 16, PgBouncer</li><li>Redis, Celery</li><li>GKE</li><li>Jenkins, Kaniko, Trivy</li></ul>
           <h4 class="p-sub">핵심 기능</h4>
-          <div class="case">
-            <h5>실시간 차트</h5>
-            <p class="feat-desc">Upbit 시세로 캔들 차트와 보조지표를 그리는 기능입니다.</p>
-            <dl><div><dt>문제</dt><dd>진행 중인 봉을 처음 받은 값 그대로 저장해, 60분봉 200개 중 100개가 Upbit와 달랐습니다.</dd></div><div><dt>고친 방법</dt><dd>같은 시각의 봉을 갱신하고 잘못 저장된 행을 복구했습니다. 전략은 봉이 마감된 뒤 평가하도록 바꿨습니다.</dd></div><div><dt>결과</dt><dd>캔들 누락 탐지와 정기 감시를 추가해 데이터가 다시 어긋나면 알 수 있게 했습니다.</dd></div></dl>
-          </div>
-          <div class="case">
-            <h5>자동매매와 캔들 동기화</h5>
-            <p class="feat-desc">Celery로 캔들을 모으고 전략을 주기적으로 평가하는 기능입니다.</p>
-            <dl><div><dt>문제</dt><dd>운영 중 260개 마켓을 매분 조회하다 초당 약 8회 호출 한도에 걸려, 작업이 분당 5개씩 쌓이고 캔들 누락 위험이 생겼습니다.</dd></div><div><dt>고친 방법</dt><dd>차트를 보거나 전략이 켜진 마켓만 동기화했습니다. 락으로 겹친 작업을 건너뛰고 실패한 마켓만 다시 시도하게 했습니다.</dd></div><div><dt>결과</dt><dd>새로 추가한 시험 5종을 포함해 467개 이상의 시험을 통과했습니다.</dd></div></dl>
-          </div>
-          <div class="case">
-            <h5>실시간 채팅</h5>
-            <p class="feat-desc">거래 화면에서 사용자끼리 실시간으로 대화하는 기능입니다.</p>
-            <dl><div><dt>문제</dt><dd>한글 한 글자 입력 후 Enter를 누르면 같은 메시지가 최대 5번 전송됐고, 호출 제한에 걸려 다음 메시지가 사라졌습니다.</dd></div><div><dt>고친 방법</dt><dd>한글 조합 중에는 전송하지 않고, 200ms 안에 같은 내용을 다시 보내지 않도록 바꿨습니다.</dd></div><div><dt>결과</dt><dd>한글 입력 후 Enter를 눌러도 메시지가 한 번만 전송됩니다.</dd></div></dl>
-          </div>
+          <div class="feat-wrap"><table class="feat">
+            <thead><tr><th scope="col">기능</th><th scope="col">문제</th><th scope="col">고친 방법</th><th scope="col">결과</th></tr></thead>
+            <tbody><tr><th scope="row"><b>실시간 차트</b><span>Upbit 시세로 캔들 차트와 보조지표를 그리는 기능입니다.</span></th><td data-label="문제">진행 중인 봉을 처음 받은 값 그대로 저장해, 60분봉 200개 중 100개가 Upbit와 달랐습니다.</td><td data-label="고친 방법">같은 시각의 봉을 갱신하고 잘못 저장된 행을 복구했습니다. 전략은 봉이 마감된 뒤 평가하도록 바꿨습니다.</td><td data-label="결과">캔들 누락 탐지와 정기 감시를 추가해 데이터가 다시 어긋나면 알 수 있게 했습니다.</td></tr><tr><th scope="row"><b>자동매매와 캔들 동기화</b><span>Celery로 캔들을 모으고 전략을 주기적으로 평가하는 기능입니다.</span></th><td data-label="문제">운영 중 260개 마켓을 매분 조회하다 초당 약 8회 호출 한도에 걸려, 작업이 분당 5개씩 쌓이고 캔들 누락 위험이 생겼습니다.</td><td data-label="고친 방법">차트를 보거나 전략이 켜진 마켓만 동기화했습니다. 락으로 겹친 작업을 건너뛰고 실패한 마켓만 다시 시도하게 했습니다.</td><td data-label="결과">새로 추가한 시험 5종을 포함해 467개 이상의 시험을 통과했습니다.</td></tr><tr><th scope="row"><b>실시간 채팅</b><span>거래 화면에서 사용자끼리 실시간으로 대화하는 기능입니다.</span></th><td data-label="문제">한글 한 글자 입력 후 Enter를 누르면 같은 메시지가 최대 5번 전송됐고, 호출 제한에 걸려 다음 메시지가 사라졌습니다.</td><td data-label="고친 방법">한글 조합 중에는 전송하지 않고, 200ms 안에 같은 내용을 다시 보내지 않도록 바꿨습니다.</td><td data-label="결과">한글 입력 후 Enter를 눌러도 메시지가 한 번만 전송됩니다.</td></tr></tbody>
+          </table></div>
         </div></div></div>
       </article>
 
