@@ -15,10 +15,10 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 
-@font-face { font-family: "MaruBuri"; src: url("fonts/MaruBuri-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MaruBuri"; src: url("fonts/MaruBuri-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "NanumSquareNeo"; src: url("fonts/NanumSquareNeo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "NanumSquareNeo"; src: url("fonts/NanumSquareNeo-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "GmarketSans"; src: url("fonts/GmarketSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Spoqa Han Sans Neo"; src: url("fonts/SpoqaHanSansNeo-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 /* ── tokens ─────────────────────────────────────────────── */
 :root {
   --bg: #F5F5F4;
@@ -43,8 +43,8 @@
   --cta-fg: #fff;
   --cta-btn-fg: #111111;
   --hl: transparent;
-  --f: "NanumSquareNeo", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --serif: "MaruBuri", "Noto Serif KR", "AppleMyungjo", serif;
+  --f: "Spoqa Han Sans Neo", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "GmarketSans", "Spoqa Han Sans Neo", sans-serif;
   --mono: var(--f);
   --r-tag: 4px; --r-btn: 6px; --r-card: 8px; --r-band: 8px;
   --sh-open: none;
@@ -438,9 +438,9 @@ section > .sec-h { top: 88px; }
 .p-sub:first-child { margin-top: 0; }
 .cta-band { margin-top: 80px; }
 
-/* ── type: MaruBuri for titles, NanumSquareNeo for everything else ── */
+/* ── type: Gmarket Sans for titles, Spoqa Han Sans Neo for everything else ── */
 .intro-hero .name, .sec-h h2, .p-t b, .p-sub, .sk-n, .case h5, .cta-band h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; }
-.statement { font-family: var(--serif); }
+.statement { font-family: var(--f); }
 .intro-hero .name { font-weight: 700; }
 .timeline small, .facts dd small, .cta-band .addr, .date { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .statement { font-weight: 400; }
