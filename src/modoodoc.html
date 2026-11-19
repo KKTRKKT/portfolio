@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#F6FAF9" />
 <meta name="author" content="이성현 (Sung Hyun Lee)" />
-<title>이성현 · Problem Solver 지원 포트폴리오</title>
+<title>이성현 포트폴리오</title>
 <meta name="description" content="5명 팀의 PM이자 백엔드·인프라 담당으로 러닝 앱 런크크를 약 5주 만에 Google Play에 출시한 이성현의 지원 포트폴리오." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="이성현 · Problem Solver 지원 포트폴리오" />
+<meta property="og:title" content="이성현 포트폴리오" />
 <meta property="og:description" content="런크크 Google Play 출시, SI 백엔드 5년 9개월, AI 개발 절차 설계." />
 <meta property="og:locale" content="ko_KR" />
 <script>document.documentElement.classList.add('js')</script>
@@ -353,6 +353,9 @@ section > .sec-h { grid-column: 1; grid-row: 1 / span 20; margin: 0; position: s
 .intro-hero .name { margin: 0; font-size: 80px; line-height: 88px; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
 .statement { margin-top: 28px; font-size: 28px; line-height: 42px; font-weight: 300; letter-spacing: -.02em; color: var(--ink); max-width: 20em; }
 .facts { display: grid; }
+.facts.contact { max-width: 520px; }
+.facts.contact div { grid-template-columns: 72px minmax(0, 1fr); }
+footer { margin-top: 64px; }
 .facts div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-strong); }
 .facts dt { font-size: 14px; line-height: 24px; font-weight: 700; color: var(--ink); }
 .facts dd { display: grid; font-size: 15px; line-height: 24px; color: var(--body); }
@@ -590,7 +593,7 @@ section > .sec-h { top: 88px; }
   <div class="wrap">
     <a class="brandmark" href="#main" aria-label="이성현, 맨 위로">
       <span class="dot" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M1.8 7.5h2.6L6 4l2 6 1.4-2.5h2.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      이성현 <small>Problem Solver 지원</small>
+      이성현
     </a>
     <div class="navwrap">
       <nav id="site-nav" aria-label="바로가기">
@@ -612,7 +615,6 @@ section > .sec-h { top: 88px; }
       <p class="statement-sub">SI에서 연구 데이터와 제조 품질 시스템을 개발한 뒤, 모의투자 서비스와 러닝 앱을 만들었습니다.</p>
     </div>
     <dl class="facts">
-      <div><dt>지원</dt><dd>모두닥 Problem Solver (Engineering) 인턴</dd></div>
       <div><dt>경력</dt><dd>(주)알투소프트, SI 백엔드 개발<small>2020.03 – 2025.12</small></dd></div>
       <div><dt>교육</dt><dd>삼성 청년SW·AI 아카데미(SSAFY) 15기<small>2026.01 – 2027.01</small></dd></div>
       <div><dt>출시</dt><dd><a href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">런크크, Google Play</a></dd></div>
@@ -791,17 +793,13 @@ section > .sec-h { top: 88px; }
     </div>
   </section>
 
-  <div class="cta-band" id="contact">
-    <div>
-      <h2>모두닥 Problem Solver 인턴에<br>지원합니다</h2>
-      <p class="cta-sub">모두닥에서도 병원과 사용자가 겪는 불편을 직접 파악하고, AI로 빠르게 만든 기능이 의료정보를 찾고 예약하는 데 도움이 되는지 확인하고 싶습니다.</p>
-      <span class="addr" id="addr">paulhana6006@gmail.com</span>
-    </div>
-    <div class="btns">
-      <button class="btn" type="button" data-copy="paulhana6006@gmail.com">이메일 복사<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
-      <a class="btn ghost" href="mailto:paulhana6006@gmail.com">메일 쓰기<svg class="ic go" aria-hidden="true"><use href="#i-go"/></svg></a>
-    </div>
-  </div>
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="sec-h"><h2 id="contact-h">연락</h2></div>
+    <dl class="facts contact">
+      <div><dt>메일</dt><dd><a id="addr" href="mailto:paulhana6006@gmail.com">paulhana6006@gmail.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/kktrkkt" target="_blank" rel="noopener">github.com/kktrkkt</a></dd></div>
+    </dl>
+  </section>
 </main>
 
 <footer>
