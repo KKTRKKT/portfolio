@@ -314,6 +314,7 @@ section { padding-top: 80px; }
 /* contact band */
 .cta-band { margin-top: 80px; background: var(--cta-bg); border-radius: var(--r-band); padding: 40px; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; scroll-margin-top: 96px; }
 .cta-band h2 { font-size: 28px; line-height: 38px; letter-spacing: -.025em; font-weight: 750; }
+.cta-sub { margin-top: 12px; max-width: 34em; font-size: 16px; line-height: 26px; color: #D9D9D9; }
 .cta-band .addr { margin-top: 12px; display: inline-block; font-family: var(--mono); font-size: 14px; line-height: 22px; color: #fff; user-select: all; }
 .cta-band .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 .cta-band .btn { --bg-b: #fff; --fg-b: var(--cta-btn-fg); --bd-b: #fff; }
@@ -336,6 +337,18 @@ footer a:hover { color: var(--brand-ink); }
 .toast.fail .bad { display: block; }
 
 /* responsive */
+/* ── layout: wider canvas, label column + content column, tighter rhythm ── */
+.wrap { max-width: 1240px; padding-inline: 40px; }
+section { padding-top: 64px; display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 56px; align-items: start; }
+section > * { grid-column: 2; min-width: 0; }
+section > .sec-h { grid-column: 1; grid-row: 1 / span 20; margin: 0; position: sticky; top: 88px; }
+.sec-h h2 { font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; }
+section#career { display: block; }
+section#career .sec-h { position: static; margin-bottom: 20px; }
+.intro-hero { padding: 72px 0 32px; }
+.statement-sub { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--muted); max-width: 34em; }
+.proj + .proj { margin-top: 32px; }
+.cta-band { margin-top: 64px; }
 /* ── editorial layer: big type, no boxes, device frames ──── */
 .intro-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 64px; padding: 96px 0 40px; border-bottom: 2px solid var(--ink); }
 .intro-hero .name { margin: 0; font-size: 80px; line-height: 88px; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
@@ -347,8 +360,6 @@ footer a:hover { color: var(--brand-ink); }
 .facts dd small { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .facts a { color: var(--body); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); width: max-content; max-width: 100%; }
 .facts a:hover { color: var(--ink); text-decoration-color: var(--ink); }
-section { padding-top: 112px; }
-.sec-h h2 { font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.035em; }
 .hero { padding: 80px 0 24px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 .hero h1 { font-size: 48px; line-height: 60px; font-weight: 800; letter-spacing: -.04em; }
 .tech-why { font-size: 15px; line-height: 24px; color: var(--body); }
@@ -380,6 +391,24 @@ section { padding-top: 112px; }
 .case dl div:last-child dt { color: var(--brand); }
 .arch-edge, .arch-env, .cost-plot { background: var(--paper); }
 .cta-band { border-radius: 0; }
+
+/* ── lines: almost none; whitespace and weight do the separating ── */
+.intro-hero { border-bottom: 0; }
+.facts div { border-top: 0; padding: 6px 0; }
+.proj, .proj:hover, .proj.open { border-top: 0; }
+.case { border-top: 0; padding-top: 0; }
+.case dl, .case dl div + div { border: 0; }
+.case dl div + div { padding-left: 24px; }
+.step { border-top: 0; padding-top: 0; }
+.ai-list li, .ai-list li:nth-last-child(-n+2) { border: 0; padding: 8px 0; }
+.timeline li, .timeline li:first-child { border: 0; padding: 7px 0 7px 22px; }
+.timeline li::before { top: 16px; }
+.stack div, .stack div:first-child { border: 0; padding: 7px 0; }
+.arch-edge, .arch-env { border: 0; background: #ECECEA; }
+.cost-plot { border: 0; }
+.cost-table th, .cost-table td { border-bottom: 0; }
+.verify { border-left: 0; padding-left: 0; }
+.top.scrolled { border-bottom-color: transparent; }
 
 @media (max-width: 960px) {
   .top .menu-btn { display: inline-flex; width: 44px; padding: 0; }
@@ -463,8 +492,6 @@ section { padding-top: 112px; }
   .proj, .case { break-inside: avoid; }
 }
 @media (max-width: 720px) {
-  section { padding-top: 80px; }
-  .sec-h h2 { font-size: 28px; line-height: 36px; }
   .hero h1 { font-size: 34px; line-height: 44px; }
   .intro { font-size: 17px; line-height: 28px; }
   .product { grid-template-columns: 140px minmax(0, 1fr); gap: 20px; }
@@ -474,11 +501,15 @@ section { padding-top: 112px; }
   .case h3 { font-size: 20px; line-height: 30px; }
   .p-btn { padding: 20px 0; }
   .intro-hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 32px; }
+  section { display: block; padding-top: 56px; }
+  section > .sec-h { position: static; margin-bottom: 16px; }
+  .wrap { padding-inline: 20px; }
   .intro-hero .name { font-size: 52px; line-height: 60px; }
   .statement { margin-top: 16px; font-size: 21px; line-height: 32px; }
   .p-inner { margin: 0; }
 }
 .product dd a { white-space: nowrap; }
+@media (max-width: 720px) { .case dl div + div { border-top: 0; padding-left: 0; padding-top: 12px; } }
 </style>
 </head>
 <body>
@@ -519,7 +550,8 @@ section { padding-top: 112px; }
   <div class="hero intro-hero">
     <div class="hero-l">
       <h1 class="name">이성현</h1>
-      <p class="statement">AI가 따를 개발 규칙과 절차를 만들어 팀에 적용하고, PM으로 러닝 앱 런크크를 출시했습니다.</p>
+      <p class="statement">새로운 도메인에서도 빠르게 적응하고 구현하는 개발자입니다.</p>
+      <p class="statement-sub">SI에서 연구 데이터와 제조 품질 시스템을 개발한 뒤, 모의투자 서비스와 러닝 앱을 만들었습니다.</p>
     </div>
     <dl class="facts">
       <div><dt>지원</dt><dd>모두닥 Problem Solver (Engineering) 인턴</dd></div>
@@ -544,19 +576,19 @@ section { padding-top: 112px; }
           <dl class="kv">
             <div><dt>문제</dt><dd>혼자 달리면 지루하고 모임은 부담스러운 러너를 위한 앱입니다. 실시간 1:1 대결, 크루런, 셀카로 만든 내 얼굴 아바타를 넣어 약 5주 안에 출시해야 했습니다.</dd></div>
             <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득했습니다. 8가지를 반영하고 AI 코치 챗봇은 보류했으며, 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
-            <div><dt>맡은 일</dt><dd>PM: 요구사항, 일정, 결정<br>개발: 회원, 크루, 캐릭터, 관리 도구<br>인프라: 운영과 개발 서버 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차</dd></div>
+            <div><dt>맡은 일</dt><dd>PM: 요구사항, 일정, 결정<br>개발: 회원, 크루, 캐릭터, 관리 도구<br>인프라: 서버 한 대에 운영과 개발 환경 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차</dd></div>
             <div class="res"><dt>결과</dt><dd>2026.10.31 1차, 2026.11.13 2차 배포를 일정대로 마치고 Google Play에 출시했습니다. 출시 뒤에도 실사용 피드백으로 버전을 이어서 개선하고 있습니다.</dd></div>
           </dl>
           <figure class="arch">
             <figcaption class="g-head"><b>서버 구성 <span class="g-note">EC2 한 대, 4코어, 15GiB</span></b></figcaption>
             <div class="arch-box">
-              <div class="arch-edge"><b>함께 쓰는 것</b><span>nginx: 443 → 운영, 8443 → 개발</span><span>Prometheus, Grafana 모니터링</span></div>
+              <div class="arch-edge"><b>함께 쓰는 것</b><span>Nginx: 443 → 운영, 8443 → 개발</span><span>Prometheus, Grafana 모니터링</span></div>
               <div class="arch-envs">
                 <div class="arch-env"><b>운영 <small>main 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
                 <div class="arch-env"><b>개발 <small>develop 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
               </div>
             </div>
-            <p class="arch-note">환경마다 DB, Redis, AI 서버, 백업을 따로 두고 nginx와 모니터링만 함께 씁니다. DB와 Redis는 자기 환경의 네트워크에만 연결해 다른 환경에서 닿지 않습니다. 배포 직전에는 DB를 덤프하고, 매일 백업을 복구해 보는 시험을 돌립니다.</p>
+            <p class="arch-note">환경마다 DB, Redis, AI 서버, 백업을 따로 두고 Nginx와 모니터링만 함께 씁니다. DB와 Redis는 자기 환경의 네트워크에만 연결해 다른 환경에서 닿지 않습니다. 배포 직전에는 DB를 덤프하고, 매일 백업을 복구해 보는 시험을 돌립니다.</p>
           </figure>
           <div class="gallery">
             <div class="g-head"><b>주요 기능</b>
@@ -584,7 +616,7 @@ section { padding-top: 112px; }
       <article class="proj">
         <h3><button class="p-btn" type="button" aria-expanded="true" aria-controls="p2" id="p2-h">
           <span class="p-t"><b>COIP, 암호화폐 모의투자와 자동매매</b><span class="meta">최우수상(1등, SSAFY), 2026.05 – 2026.08, 2명, 주 개발자</span></span>
-          <span class="p-hit"><b>하루 비용 17,500원 → 12,000원</b></span>
+          <span class="p-hit"><b>하루 비용 약 31% 절감</b></span>
           <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button></h3>
         <div class="p-body" id="p2" role="region" aria-labelledby="p2-h"><div><div class="p-inner">
@@ -670,7 +702,7 @@ section { padding-top: 112px; }
   <section id="career" aria-labelledby="career-h">
     <div class="two">
       <div>
-        <div class="sec-h"><h2 id="career-h">이력과 수상</h2></div>
+        <div class="sec-h"><h2 id="career-h">이력</h2></div>
         <ul class="timeline">
           <li class="win">메타버스 게임 개발 프로젝트 2등<small>2026.09</small><span class="tl-d">「우당탕탕 김밥 지옥」, SSAFY</span></li>
           <li class="win">교육 성적우수상 3등<small>2026.07</small><span class="tl-d">SSAFY</span></li>
@@ -700,6 +732,7 @@ section { padding-top: 112px; }
   <div class="cta-band" id="contact">
     <div>
       <h2>모두닥 Problem Solver 인턴에<br>지원합니다</h2>
+      <p class="cta-sub">모두닥에서도 병원과 사용자가 겪는 불편을 직접 파악하고, AI로 빠르게 만든 기능이 의료정보를 찾고 예약하는 데 도움이 되는지 확인하고 싶습니다.</p>
       <span class="addr" id="addr">paulhana6006@gmail.com</span>
     </div>
     <div class="btns">
