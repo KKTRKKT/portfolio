@@ -232,8 +232,13 @@ section { padding-top: 80px; }
 .ai-lead { background: #0F2A25; color: #D5E6E1; border-radius: var(--r-card); padding: 28px; display: grid; gap: 12px; align-content: start; }
 .ai-lead b { font-size: 20px; line-height: 30px; color: #fff; letter-spacing: -.02em; }
 .ai-lead p { color: #C2D6D0; }
+.ai-grid.solo { grid-template-columns: 1fr; }
+.ai-note { color: var(--body); max-width: 46em; }
+.tl-d { grid-column: 1 / -1; margin-top: -6px; font-size: 14px; line-height: 22px; font-weight: 400; color: var(--muted); }
+.stack .use { display: block; font-size: 14px; line-height: 22px; color: var(--muted); }
+.case .verify { font-size: 14px; line-height: 22px; color: var(--muted); }
 .ai-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-.ai-list li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.ai-list li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; align-content: start; }
 .ai-list li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
 .ai-list b { font-size: 16px; line-height: 24px; color: var(--ink); }
 .ai-list span { color: var(--muted); }
@@ -396,7 +401,6 @@ footer a:hover { color: var(--brand-ink); }
     </a>
     <div class="navwrap">
       <nav id="site-nav" aria-label="바로가기">
-        <a href="#fit">적합성</a>
         <a href="#projects">프로젝트</a>
         <a href="#ai">AI 작업 방식</a>
         <a href="#cases">문제 해결</a>
@@ -412,9 +416,9 @@ footer a:hover { color: var(--brand-ink); }
   <div class="hero">
     <div>
       <span class="chip"><i aria-hidden="true"></i>Problem Solver (Engineering) 지원</span>
-      <h1>문제를 정의하고,<br><em>AI로 끝까지</em> <span class="nw">만들어 냅니다</span></h1>
-      <p class="who"><b>이성현</b><span class="meta">백엔드, PM, AI 개발 절차</span></p>
-      <p class="intro">5명 팀의 PM이자 백엔드와 인프라 담당으로, 러닝 앱 런크크를 약 5주 만에 Google Play에 출시했습니다.</p>
+      <h1>러닝 앱 런크크를<br><em>5주 만에</em> 출시했습니다</h1>
+      <p class="who"><b>이성현</b><span class="meta">백엔드 개발자, SI 경력 5년 9개월</span></p>
+      <p class="intro">5명 팀에서 요구사항과 일정을 정하고, 회원, 크루, 캐릭터 기능과 서버 배포를 맡았습니다.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">프로젝트 보기<svg class="ic go" aria-hidden="true"><use href="#i-go"/></svg></a>
         <button class="btn" type="button" data-copy="paulhana6006@gmail.com">이메일 복사<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
@@ -424,55 +428,28 @@ footer a:hover { color: var(--brand-ink); }
     <aside class="product" aria-label="대표 프로젝트 요약">
       <img src="images/runkk/home.webp" width="176" height="364" alt="런크크 홈 화면. 내 아바타와 자유런, 배틀런 시작 버튼" />
       <dl>
-        <div><dt>출시</dt><dd><a href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">런크크, Google Play</a></dd></div>
-        <div><dt>역할</dt><dd>PM, 백엔드, 인프라</dd></div>
-        <div><dt>실행</dt><dd>5명 팀, 약 5주</dd></div>
+        <div><dt>러닝 대결과 크루 앱</dt><dd><a href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">Google Play에서 보기</a></dd></div>
       </dl>
     </aside>
   </div>
 
-  <div class="kpis" aria-label="핵심 지표">
-    <div class="kpi"><span class="meta">런크크</span><b>약 5주</b><span class="meta">Google Play 출시</span></div>
-    <div class="kpi"><span class="meta">SI 백엔드</span><b>5년 9개월</b><span class="meta">실무 경력</span></div>
-    <div class="kpi"><span class="meta">COIP</span><b>약 60%</b><span class="meta">staging 비용 절감</span></div>
-    <div class="kpi"><span class="meta">SSAFY 프로젝트</span><b>1등, 2등</b><span class="meta">1학기 최우수상, 특화 2등</span></div>
-  </div>
-
-  <section aria-labelledby="way-h">
-    <div class="sec-h"><span class="kicker">How I work</span><h2 id="way-h">문제 정의부터 검증까지 한 사이클로 일합니다</h2></div>
-    <ol class="loop">
-      <li><b>문제 정의</b><span>현업과 사용자가 무엇을 불편해하는지 확인하고, 풀 문제를 한 문장으로 좁힙니다.</span></li>
-      <li><b>가설 세우기</b><span>원인과 해법 후보를 세우고, 무엇을 보면 맞았다고 할지 먼저 정합니다.</span></li>
-      <li><b>빠른 실험</b><span>AI 개발 절차로 작게 만들고 실제 기기와 데이터로 돌려 봅니다.</span></li>
-      <li><b>검증과 기록</b><span>테스트와 측정으로 확인한 것만 반영하고, 판단 근거를 문서와 커밋에 남깁니다.</span></li>
-    </ol>
-  </section>
-
-  <section id="fit" aria-labelledby="fit-h">
-    <div class="sec-h"><span class="kicker">Why me</span><h2 id="fit-h">공고 요건별 경험</h2></div>
-    <ul class="fit">
-      <li><span class="tag must">MUST</span><div><b>서비스를 끝까지 만든 경험</b><p>5명 팀으로 런크크를 Google Play에 출시했고, 저는 PM, 백엔드, 인프라를 맡았습니다.</p></div></li>
-      <li><span class="tag must">MUST</span><div><b>AI 도구로 워크플로우 설계</b><p>AI가 따를 규칙 문서와 계획부터 병합까지의 개발 절차를 직접 만들었습니다.</p></div></li>
-      <li><span class="tag must">MUST</span><div><b>문제 정의, 가설, 실험, 검증</b><p>우선순위를 정하고, 실기기 피드백으로 수정과 검증을 반복했습니다.</p></div></li>
-      <li><span class="tag must">MUST</span><div><b>개발 밖의 일까지</b><p>요구사항과 일정 관리, 팀 설득, 시연 기획을 맡았습니다.</p></div></li>
-      <li><span class="tag nice">NICE</span><div><b>실서비스 운영과 고도화</b><p>운영과 개발 서버 분리, 배포 전 자동 백업, 모니터링, 핫픽스를 맡았습니다.</p></div></li>
-      <li><span class="tag nice">NICE</span><div><b>AI를 활용한 프로젝트</b><p>COIP(2명)와 런크크(5명) 모두 AI 개발 도구를 중심에 두고 만들었습니다.</p></div></li>
-      <li><span class="tag nice">NICE</span><div><b>작은 팀에서 긴밀하게</b><p>5명 팀의 PM, 2명 팀의 주 개발자로 일했습니다.</p></div></li>
-      <li><span class="tag nice">NICE</span><div><b>건강 데이터에 대한 관심</b><p>심박과 러닝 기록을 분석하는 런바디를 기획해 서비스에 넣었습니다.</p></div></li>
-    </ul>
-  </section>
-
   <section id="projects" aria-labelledby="projects-h">
-    <div class="sec-h"><span class="kicker">Projects</span><h2 id="projects-h">프로젝트</h2></div>
+    <div class="sec-h"><h2 id="projects-h">프로젝트</h2></div>
     <div class="projects">
 
       <article class="proj open" data-default-open>
         <h3><button class="p-btn" type="button" aria-expanded="true" aria-controls="p1" id="p1-h">
-          <span class="p-t"><b>런크크, 러닝 대결과 크루 앱<span class="badge">SSAFY</span></b><span class="meta">2026.10 – 진행 중, 5명, PM, 백엔드, 인프라</span></span>
+          <span class="p-t"><b>런크크, 러닝 대결과 크루 앱</b><span class="meta">SSAFY 자율 프로젝트, 2026.10 – 진행 중, 5명, PM, 백엔드, 인프라</span></span>
           <span class="p-hit"><b>Google Play 출시</b></span>
           <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button></h3>
         <div class="p-body" id="p1" role="region" aria-labelledby="p1-h"><div><div class="p-inner">
+          <dl class="kv">
+            <div><dt>문제</dt><dd>실시간 1:1 대결, 크루런, 셀카로 만든 내 얼굴 아바타가 있는 러닝 앱을 약 5주 안에 출시해야 했습니다.</dd></div>
+            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득해 8가지를 반영했고, AI 코치 챗봇 1가지는 보류했습니다. 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
+            <div><dt>맡은 일</dt><dd>PM(요구사항, 일정, 결정), 회원, 크루, 캐릭터, 관리 도구 개발, 운영과 개발 서버 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차 설계</dd></div>
+            <div class="res"><dt>결과</dt><dd>10월 31일 1차, 11월 13일 2차 배포를 일정대로 마치고 Google Play에 출시했습니다. 출시 뒤에도 실사용 피드백으로 버전을 이어서 개선하고 있습니다.</dd></div>
+          </dl>
           <div class="gallery">
             <div class="g-head"><b>주요 기능</b>
               <div class="g-nav"><button type="button" data-g="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" data-g="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
@@ -488,12 +465,6 @@ footer a:hover { color: var(--brand-ink); }
               <li><figure><button class="zoom" type="button" aria-label="홈 화면 크게 보기"><img src="images/runkk/home.webp" srcset="images/runkk/home.webp 520w, images/runkk/full/home.webp 1080w" sizes="(max-width: 720px) 240px, 248px" width="248" height="512" loading="lazy" alt="홈 화면. 내 아바타가 트랙 위에 서 있고 자유런과 배틀런 버튼이 있다" /></button><figcaption><b>홈</b><span>내 아바타와 함께 자유런, 배틀런을 바로 시작합니다.</span></figcaption></figure></li>
             </ul>
           </div>
-          <dl class="kv">
-            <div><dt>문제</dt><dd>혼자 달리면 꾸준하기 어렵습니다. 실시간 1:1 대결, 크루런, 내 얼굴 아바타로 계속 달릴 이유를 만들고 약 5주 안에 출시해야 했습니다.</dd></div>
-            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 기능 7가지 추가를 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 목표가 프로젝트 평가 1등이라면 평가자의 의견을 받아들이는 편이 유리하다고 보고 팀을 설득해 반영했습니다.</dd></div>
-            <div><dt>맡은 일</dt><dd>PM(요구사항, 일정, 결정), 회원, 크루, 캐릭터, 관리 도구 개발, 운영과 개발 서버 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차 설계</dd></div>
-            <div class="res"><dt>결과</dt><dd>10월 31일 1차, 11월 13일 2차 배포를 일정대로 마치고 Google Play에 출시했습니다. 출시 뒤에도 실사용 피드백으로 버전을 이어서 개선하고 있습니다.</dd></div>
-          </dl>
           <div class="p-links">
             <a class="btn" href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">Google Play에서 보기<svg class="ic out" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
@@ -503,11 +474,17 @@ footer a:hover { color: var(--brand-ink); }
 
       <article class="proj">
         <h3><button class="p-btn" type="button" aria-expanded="true" aria-controls="p2" id="p2-h">
-          <span class="p-t"><b>COIP, 암호화폐 모의투자와 자동매매<span class="badge">Django</span></b><span class="meta">2026.05 – 08, 2명, 주 개발자</span></span>
-          <span class="p-hit"><b>staging 비용 약 60% 절감</b></span>
+          <span class="p-t"><b>COIP, 암호화폐 모의투자와 자동매매</b><span class="meta">2026.05 – 2026.08, 2명, 주 개발자</span></span>
+          <span class="p-hit"><b>하루 비용 17,500원 → 12,000원</b></span>
           <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button></h3>
         <div class="p-body" id="p2" role="region" aria-labelledby="p2-h"><div><div class="p-inner">
+          <dl class="kv">
+            <div><dt>범위</dt><dd>현물 거래(지정가, 시장가, 예약 주문, 매칭 엔진), 1~125배 레버리지 선물과 청산 엔진, 보조지표, 자동매매, 백테스트, 리더보드, 커뮤니티와 실시간 채팅</dd></div>
+            <div><dt>구조</dt><dd>SSR을 기본으로 초기 로드만 DRF, 실시간 시세와 채팅은 Channels로 처리했습니다. Upbit API는 프록시 계층으로 격리하고 캐싱과 사용자별 토큰 버킷으로 호출 제한에 대응했습니다.</dd></div>
+            <div><dt>AI 활용</dt><dd>AI 작업 규칙과 세션 메모리를 만들고, 보안 리뷰와 작업별 모델 선택을 개발 절차에 넣었습니다.</dd></div>
+            <div class="res"><dt>운영</dt><dd>HPA와 PDB로 무중단 배포를 하고 Jenkins에 pytest, Trivy, Kaniko를 연결했습니다. staging에 Spot VM과 예약 실행(CronJob)을 적용한 뒤, 클러스터 전체 하루 비용이 약 17,500원(적용 전날)에서 약 12,000원(적용 뒤 9일 평균)으로 약 31% 줄었습니다. GCP 결제 기록 기준입니다.</dd></div>
+          </dl>
           <div class="gallery">
             <div class="g-head"><b>주요 기능 <span class="g-note">로컬 실행, 데모 데이터</span></b>
               <div class="g-nav"><button type="button" data-g="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" data-g="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
@@ -520,12 +497,6 @@ footer a:hover { color: var(--brand-ink); }
               <li><figure><button class="zoom" type="button" aria-label="리더보드 화면 크게 보기"><img src="images/coip/leaderboard.webp" srcset="images/coip/leaderboard.webp 880w, images/coip/full/leaderboard.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="리더보드 화면. 1~3위 시상대와 수익률 순위 목록" /></button><figcaption><b>리더보드</b><span>기간별 수익률 순위를 집계해 보여 줍니다.</span></figcaption></figure></li>
             </ul>
           </div>
-          <dl class="kv">
-            <div><dt>범위</dt><dd>현물 거래(지정가, 시장가, 예약 주문, 매칭 엔진), 1~125배 레버리지 선물과 청산 엔진, 보조지표, 자동매매, 백테스트, 리더보드, 커뮤니티와 실시간 채팅</dd></div>
-            <div><dt>구조</dt><dd>SSR을 기본으로 초기 로드만 DRF, 실시간 시세와 채팅은 Channels로 처리했습니다. Upbit API는 프록시 계층으로 격리하고 캐싱과 사용자별 토큰 버킷으로 호출 제한에 대응했습니다.</dd></div>
-            <div><dt>AI 활용</dt><dd>2명이 큰 범위를 만들기 위해 Claude Code 규칙 문서, 세션 메모리, 보안 리뷰 에이전트 의무 호출, 작업 난이도별 모델 선택을 처음 설계했습니다.</dd></div>
-            <div class="res"><dt>운영</dt><dd>HPA와 PDB로 무중단 배포를 하고 Jenkins에 pytest, Trivy, Kaniko를 연결했습니다. staging 환경은 Spot VM과 예약 실행(CronJob)으로 기존 대비 비용을 약 60% 줄였습니다.</dd></div>
-          </dl>
           <ul class="stack-tags" aria-label="사용 기술"><li>Django 5.2, DRF</li><li>Channels (ASGI)</li><li>PostgreSQL 16, PgBouncer</li><li>Redis, Celery</li><li>GKE</li><li>Jenkins, Kaniko, Trivy</li></ul>
         </div></div></div>
       </article>
@@ -534,7 +505,7 @@ footer a:hover { color: var(--brand-ink); }
   </section>
 
   <section id="ai" aria-labelledby="ai-h">
-    <div class="sec-h"><span class="kicker">AI workflow</span><h2 id="ai-h">AI 작업 방식</h2></div>
+    <div class="sec-h"><h2 id="ai-h">AI 작업 방식</h2></div>
     <ol class="steps">
       <li class="step human"><span class="role">사람</span><b>이슈 선택</b><p>이슈와 관련 문서를 읽고 범위를 정합니다.</p></li>
       <li class="step human"><span class="role">사람 승인</span><b>계획</b><p>API 계약과 테스트 목록이 완료 조건입니다.</p></li>
@@ -542,34 +513,25 @@ footer a:hover { color: var(--brand-ink); }
       <li class="step"><span class="role">AI</span><b>검증 게이트</b><p>포맷, 빌드, 전체 테스트, AI 리뷰를 통과해야 합니다.</p></li>
       <li class="step human"><span class="role">사람 승인</span><b>리뷰와 병합</b><p>리뷰 승인 뒤 병합하면 이슈가 자동으로 닫힙니다.</p></li>
     </ol>
-    <dl class="record">
-      <dt>실제 기록</dt>
-      <dd><span class="mono">8ecd6d02</span>&nbsp; feat: 아바타 파츠 정렬 및 재추출 개선 <span class="mono">[S15P31A207-300]</span></dd>
-    </dl>
-    <div class="ai-grid">
-      <div class="ai-lead"><span class="kicker" style="color:#7FD9C4">Principle</span><b>반복은 AI에게,<br>사람은 문제 정의와 판단에</b><p>무엇을 만들지와 무엇이 맞는지는 제가 정하고, 구현, 테스트, 리뷰의 반복은 AI가 규칙대로 하게 했습니다. COIP(2명)에서 처음 만든 방식을 런크크(5명)에서 팀 단위로 넓혔습니다.</p></div>
+    <div class="ai-grid solo">
+      <p class="ai-note">작업 범위와 API 계약은 제가 정하고, 구현과 테스트에는 AI를 씁니다. COIP(2명)에서 처음 만든 방식을 런크크(5명)에서 팀 단위로 넓혔습니다.</p>
       <ul class="ai-list">
         <li><b>규칙 문서</b><span>AI가 매번 읽는 작업 규칙에 명령, 브랜치, 금지 사항을 정리했습니다.</span></li>
-        <li><b>산출물 스킬</b><span>요구사항, 설계, 테스트, 품질 문서를 같은 절차로 만드는 스킬을 직접 만들어 씁니다.</span></li>
-        <li><b>메모리 설계</b><span>바뀌는 사실과 변하지 않는 규칙을 나눠 새 세션도 맥락을 잃지 않게 했습니다.</span></li>
+        <li><b>산출물 스킬</b><span>요구사항, 설계, 테스트, 품질 문서 작성용 스킬을 만들었습니다.</span></li>
+        <li><b>메모리 설계</b><span>작업 중 바뀌는 사실과 고정된 규칙을 나눠 기록했습니다.</span></li>
         <li><b>병렬 작업</b><span>계약이 정해진 작업만 git worktree로 나눠 AI 작업자 여럿을 동시에 돌립니다.</span></li>
       </ul>
     </div>
   </section>
 
   <section id="cases" aria-labelledby="cases-h">
-    <div class="sec-h"><span class="kicker">Problem solving</span><h2 id="cases-h">원인을 확인하고 고친 문제</h2></div>
+    <div class="sec-h"><h2 id="cases-h">문제 해결</h2></div>
     <div class="cases">
       <article class="case">
         <span class="meta">런크크</span>
-        <h3>서버 한 대에서 운영과 개발 환경 분리</h3>
-        <dl><div><dt>문제</dt><dd>비용 때문에 EC2 한 대에 운영과 개발을 함께 올려야 했고, 한쪽 배포가 다른 쪽 DB를 건드릴 위험이 있었습니다.</dd></div><div><dt>해결</dt><dd>환경마다 DB, Redis, AI 서버를 분리하고 배포 직전 자동 백업, 볼륨 충돌 검사, 배포 잠금을 넣었습니다.</dd></div><div><dt>결과</dt><dd>서버 한 대 비용으로 두 환경을 나눴고, 마이그레이션이 실패하면 백업으로 되돌릴 수 있게 했습니다.</dd></div></dl>
-      </article>
-      <article class="case">
-        <span class="meta">COIP</span>
-        <h3>Pod 확장 중 DB 연결 한도 도달</h3>
-        <dl><div><dt>원인</dt><dd>HPA로 늘어난 Pod마다 따로 잡은 연결 풀이 합쳐져 DB 연결 한도에 닿았습니다.</dd></div><div><dt>해결</dt><dd>PgBouncer transaction pooling으로 연결을 한 계층에 모았습니다.</dd></div><div><dt>결과</dt><dd>연결을 한 계층으로 모아, DB를 늘리지 않고 Pod를 확장할 수 있게 했습니다.</dd></div></dl>
-        <p class="verify"><b>근거</b>부하 구간 로그를 분석해 5xx의 가장 잦은 원인이 연결 풀 고갈임을 먼저 확인했습니다.</p>
+        <h3>그을림을 넣자 머리카락과 눈까지 어두워진 문제</h3>
+        <dl><div><dt>문제</dt><dd>러닝량만큼 아바타 피부가 그을리게 하려 했지만, 셀카로 만든 얼굴은 한 장짜리 그림이라 색을 씌우면 머리카락과 눈까지 함께 어두워졌습니다.</dd></div><div><dt>제안</dt><dd>얼굴을 피부, 눈, 헤어 층으로 나누고, 피부 층에만 몸과 같은 색 보정을 씌우자고 제안했습니다.</dd></div><div><dt>결과</dt><dd>러닝량에 따라 피부만 어두워지고 머리카락과 눈 색은 그대로입니다. 같은 규칙이 프로필, 랭킹의 다른 러너, 기본 캐릭터 얼굴에도 쓰입니다.</dd></div></dl>
+        <p class="verify">러닝량 0, 50, 100에서 피부 픽셀만 어두워지고 머리카락 픽셀은 그대로인지 자동 시험으로 확인했습니다.</p>
       </article>
     </div>
   </section>
@@ -577,26 +539,26 @@ footer a:hover { color: var(--brand-ink); }
   <section id="career" aria-labelledby="career-h">
     <div class="two">
       <div>
-        <div class="sec-h"><span class="kicker">Career</span><h2 id="career-h">이력과 수상</h2></div>
+        <div class="sec-h"><h2 id="career-h">이력과 수상</h2></div>
         <ul class="timeline">
           <li class="win">SSAFY 특화 프로젝트 2등<small>2026.09</small></li>
           <li class="win">SSAFY 성적우수상 3등<small>2026.07</small></li>
           <li class="win">SSAFY 1학기 프로젝트 최우수상 1등<small>2026.06</small></li>
           <li>삼성 SW 역량평가 A+<small>2026.02</small></li>
           <li>삼성 청년SW·AI 아카데미(SSAFY) 15기<small>2026.01 – 2027.01</small></li>
-          <li>(주)알투소프트 대리, SI 백엔드 개발<small>2020.03 – 2025.12</small></li>
+          <li>(주)알투소프트 대리, SI 백엔드 개발<small>2020.03 – 2025.12</small><span class="tl-d">연구 데이터 플랫폼(9개 모듈의 통합 로그인(SSO)), 제조 품질 관리 시스템</span></li>
           <li>정보처리기사<small>2024.06</small></li>
           <li>대덕소프트웨어마이스터고 소프트웨어개발과<small>2017 – 2020</small></li>
         </ul>
         <p class="legend"><span><i class="w"></i>수상</span><span><i></i>경력, 교육, 자격</span></p>
       </div>
       <div>
-        <div class="sec-h"><span class="kicker">Stack</span><h2>기술</h2></div>
+        <div class="sec-h"><h2>기술</h2></div>
         <dl class="stack">
           <div><dt>언어</dt><dd>Java, Python, Kotlin, TypeScript, SQL</dd></div>
-          <div><dt>백엔드</dt><dd>Spring Boot, JPA, QueryDSL, Django, DRF, Channels, NestJS</dd></div>
+          <div><dt>백엔드</dt><dd>Spring Boot, JPA, QueryDSL, Django, DRF, Channels, NestJS<span class="use">런크크 회원, 크루, 캐릭터 API(Spring Boot), COIP 주문과 실시간 시세(Django, Channels)</span></dd></div>
           <div><dt>데이터</dt><dd>PostgreSQL, MariaDB, Oracle, MySQL, Redis</dd></div>
-          <div><dt>인프라</dt><dd>Docker, Kubernetes(GKE), Nginx, Jenkins, GitLab CI</dd></div>
+          <div><dt>인프라</dt><dd>Docker, Kubernetes(GKE), Nginx, Jenkins, GitLab CI<span class="use">런크크 서버 한 대에 운영과 개발 환경 분리(Docker Compose), COIP 무중단 배포(GKE)</span></dd></div>
           <div><dt>관찰, 테스트</dt><dd>Prometheus, Grafana, pytest, Testcontainers</dd></div>
           <div><dt>AI 개발</dt><dd>Claude Code, Codex, 에이전트 하네스와 스킬 설계</dd></div>
         </dl>
@@ -606,7 +568,7 @@ footer a:hover { color: var(--brand-ink); }
 
   <div class="cta-band" id="contact">
     <div>
-      <h2>의료 정보의 비대칭 문제,<br>함께 풀고 싶습니다</h2>
+      <h2>모두닥 Problem Solver 인턴에<br>지원합니다</h2>
       <span class="addr" id="addr">paulhana6006@gmail.com</span>
     </div>
     <div class="btns">
