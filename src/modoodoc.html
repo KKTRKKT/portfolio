@@ -343,8 +343,6 @@ section { padding-top: 64px; display: grid; grid-template-columns: 200px minmax(
 section > * { grid-column: 2; min-width: 0; }
 section > .sec-h { grid-column: 1; grid-row: 1 / span 20; margin: 0; position: sticky; top: 88px; }
 .sec-h h2 { font-size: 22px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; }
-section#career { display: block; }
-section#career .sec-h { position: static; margin-bottom: 20px; }
 .intro-hero { padding: 72px 0 32px; }
 .statement-sub { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--muted); max-width: 34em; }
 .proj + .proj { margin-top: 32px; }
@@ -393,6 +391,13 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
 .cta-band { border-radius: 0; }
 
 /* ── lines: almost none; whitespace and weight do the separating ── */
+.p-sub { margin: 8px 0 -12px; font-size: 18px; line-height: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.p-sub:first-child { margin-top: 0; }
+.ai-block { display: grid; gap: 16px; }
+.case h5 { margin: 0; font-size: 17px; line-height: 26px; font-weight: 700; color: var(--ink); }
+.case { gap: 12px; }
+.timeline { max-width: 760px; }
+.stack { max-width: 860px; }
 .intro-hero { border-bottom: 0; }
 .facts div { border-top: 0; padding: 6px 0; }
 .proj, .proj:hover, .proj.open { border-top: 0; }
@@ -509,7 +514,7 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
   .p-inner { margin: 0; }
 }
 .product dd a { white-space: nowrap; }
-@media (max-width: 720px) { .case dl div + div { border-top: 0; padding-left: 0; padding-top: 12px; } }
+@media (max-width: 720px) { .case { padding: 0; } .case dl div + div, .case dl div:last-child { border-top: 0; padding: 12px 0 0; } }
 </style>
 </head>
 <body>
@@ -535,10 +540,9 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
     </a>
     <div class="navwrap">
       <nav id="site-nav" aria-label="바로가기">
-        <a href="#projects">프로젝트</a>
-        <a href="#ai">AI 작업 방식</a>
-        <a href="#cases">문제 해결</a>
+        <a href="#skills">기술</a>
         <a href="#career">이력</a>
+        <a href="#projects">프로젝트</a>
       </nav>
       <a class="btn primary cta" href="#contact">연락하기</a>
       <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -562,6 +566,33 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
     </dl>
   </div>
 
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-h"><h2 id="skills-h">기술</h2></div>
+    <dl class="stack">
+          <div><dt>언어</dt><dd>Java, Python, Kotlin, TypeScript, SQL</dd></div>
+          <div><dt>백엔드</dt><dd>Spring Boot, JPA, QueryDSL, Django, DRF, Channels, NestJS<span class="use">런크크 회원, 크루, 캐릭터 API(Spring Boot), COIP 주문과 실시간 시세(Django, Channels)</span></dd></div>
+          <div><dt>데이터</dt><dd>PostgreSQL, MariaDB, Oracle, MySQL, Redis</dd></div>
+          <div><dt>인프라</dt><dd>Docker, Kubernetes(GKE), Nginx, Jenkins, GitLab CI/CD<span class="use">런크크 서버 한 대에 운영과 개발 환경 분리(Docker Compose), COIP 무중단 배포(GKE)</span></dd></div>
+          <div><dt>관찰, 테스트</dt><dd>Prometheus, Grafana, pytest, Testcontainers</dd></div>
+          <div><dt>AI 개발</dt><dd>Claude Code, Codex, 에이전트 하네스와 스킬 설계</dd></div>
+        </dl>
+  </section>
+
+  <section id="career" aria-labelledby="career-h">
+    <div class="sec-h"><h2 id="career-h">이력</h2></div>
+    <ul class="timeline">
+          <li class="win">메타버스 게임 개발 프로젝트 2등<small>2026.09</small><span class="tl-d">「우당탕탕 김밥 지옥」, SSAFY</span></li>
+          <li class="win">교육 성적우수상 3등<small>2026.07</small><span class="tl-d">SSAFY</span></li>
+          <li class="win">암호화폐 모의투자 서비스 개발 프로젝트 최우수상(1등)<small>2026.06</small><span class="tl-d">COIP, SSAFY</span></li>
+          <li>삼성 SW 역량평가 A+<small>2026.02</small></li>
+          <li>삼성 청년SW·AI 아카데미(SSAFY) 15기<small>2026.01 – 2027.01</small></li>
+          <li>(주)알투소프트 대리, SI 백엔드 개발<small>2020.03 – 2025.12</small><span class="tl-d">연구 데이터 플랫폼: 9개 모듈 통합 로그인(SSO). 제조 품질 관리 시스템</span></li>
+          <li>정보처리기사<small>2024.06</small></li>
+          <li>대덕소프트웨어마이스터고 소프트웨어개발과<small>2017 – 2020</small></li>
+        </ul>
+    <p class="legend"><span><i class="w"></i>수상</span><span><i></i>경력, 교육, 자격</span></p>
+  </section>
+
   <section id="projects" aria-labelledby="projects-h">
     <div class="sec-h"><h2 id="projects-h">프로젝트</h2></div>
     <div class="projects">
@@ -573,23 +604,11 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
           <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button></h3>
         <div class="p-body" id="p1" role="region" aria-labelledby="p1-h"><div><div class="p-inner">
+          <h4 class="p-sub">개요</h4>
           <dl class="kv">
-            <div><dt>문제</dt><dd>혼자 달리면 지루하고 모임은 부담스러운 러너를 위한 앱입니다. 실시간 1:1 대결, 크루런, 셀카로 만든 내 얼굴 아바타를 넣어 약 5주 안에 출시해야 했습니다.</dd></div>
-            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득했습니다. 9가지를 모두 반영했고, 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
-            <div><dt>맡은 일</dt><dd>PM: 요구사항, 일정, 결정<br>개발: 회원, 크루, 캐릭터, 관리 도구<br>인프라: 서버 한 대에 운영과 개발 환경 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차</dd></div>
+            <div><dt>배경</dt><dd>혼자 달리면 지루하고 모임은 부담스러운 러너를 위한 앱입니다. 실시간 1:1 대결, 크루런, 셀카로 만든 내 얼굴 아바타를 넣어 약 5주 안에 출시해야 했습니다.</dd></div>
             <div class="res"><dt>결과</dt><dd>2026.10.31 1차, 2026.11.13 2차 배포를 일정대로 마치고 Google Play에 출시했습니다. 출시 뒤에도 실사용 피드백으로 버전을 이어서 개선하고 있습니다.</dd></div>
           </dl>
-          <figure class="arch">
-            <figcaption class="g-head"><b>서버 구성 <span class="g-note">EC2 한 대, 4코어, 15GiB</span></b></figcaption>
-            <div class="arch-box">
-              <div class="arch-edge"><b>함께 쓰는 것</b><span>Nginx: 443 → 운영, 8443 → 개발</span><span>Prometheus, Grafana 모니터링</span></div>
-              <div class="arch-envs">
-                <div class="arch-env"><b>운영 <small>main 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
-                <div class="arch-env"><b>개발 <small>develop 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
-              </div>
-            </div>
-            <p class="arch-note">환경마다 DB, Redis, AI 서버, 백업을 따로 두고 Nginx와 모니터링만 함께 씁니다. DB와 Redis는 자기 환경의 네트워크에만 연결해 다른 환경에서 닿지 않습니다. 배포 직전에는 DB를 덤프하고, 매일 백업을 복구해 보는 시험을 돌립니다.</p>
-          </figure>
           <div class="gallery">
             <div class="g-head"><b>주요 기능</b>
               <div class="g-nav"><button type="button" data-g="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" data-g="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
@@ -608,8 +627,48 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
           <div class="p-links">
             <a class="btn" href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">Google Play에서 보기<svg class="ic out" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
-          <p class="tech-why"><b>사용 기술</b>AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
+          <h4 class="p-sub">담당 역할</h4>
+          <dl class="kv">
+            <div><dt>맡은 일</dt><dd>PM: 요구사항, 일정, 결정<br>개발: 회원, 크루, 캐릭터, 관리 도구<br>인프라: 서버 한 대에 운영과 개발 환경 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차</dd></div>
+            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득했습니다. 9가지를 모두 반영했고, 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
+          </dl>
+          <figure class="arch">
+            <figcaption class="g-head"><b>서버 구성 <span class="g-note">EC2 한 대, 4코어, 15GiB</span></b></figcaption>
+            <div class="arch-box">
+              <div class="arch-edge"><b>함께 쓰는 것</b><span>Nginx: 443 → 운영, 8443 → 개발</span><span>Prometheus, Grafana 모니터링</span></div>
+              <div class="arch-envs">
+                <div class="arch-env"><b>운영 <small>main 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
+                <div class="arch-env"><b>개발 <small>develop 브랜치</small></b><ul><li>api</li><li>PostgreSQL</li><li>Redis</li><li>AI 서버</li><li>매일 백업</li></ul></div>
+              </div>
+            </div>
+            <p class="arch-note">환경마다 DB, Redis, AI 서버, 백업을 따로 두고 Nginx와 모니터링만 함께 씁니다. DB와 Redis는 자기 환경의 네트워크에만 연결해 다른 환경에서 닿지 않습니다. 배포 직전에는 DB를 덤프하고, 매일 백업을 복구해 보는 시험을 돌립니다.</p>
+          </figure>
+          <div class="ai-block">
+            <p class="g-head"><b>AI 개발 절차</b></p>
+            <ol class="steps">
+      <li class="step human"><span class="role">사람</span><b>이슈 선택</b><p>이슈와 관련 문서를 읽고 범위를 정합니다.</p></li>
+      <li class="step human"><span class="role">사람 승인</span><b>계획</b><p>API 계약과 테스트 목록이 완료 조건입니다.</p></li>
+      <li class="step"><span class="role">AI</span><b>TDD 구현</b><p>실패하는 테스트를 먼저 쓰고 통과시킵니다.</p></li>
+      <li class="step"><span class="role">AI</span><b>검증 게이트</b><p>포맷, 빌드, 전체 테스트, AI 리뷰를 통과해야 합니다.</p></li>
+      <li class="step human"><span class="role">사람 승인</span><b>리뷰와 병합</b><p>리뷰 승인 뒤 병합하면 이슈가 자동으로 닫힙니다.</p></li>
+    </ol>
+            <p class="ai-note">작업 범위와 API 계약은 제가 정하고, 구현과 테스트에는 AI를 씁니다. COIP(2명)에서 처음 만든 방식을 런크크(5명)에서 팀 단위로 넓혔습니다.</p>
+            <ul class="ai-list">
+        <li><b>규칙 문서</b><span>AI가 매번 읽는 작업 규칙에 명령, 브랜치, 금지 사항을 정리했습니다.</span></li>
+        <li><b>산출물 스킬</b><span>요구사항, 설계, 테스트, 품질 문서 작성용 스킬을 만들었습니다.</span></li>
+        <li><b>메모리 설계</b><span>작업 중 바뀌는 사실과 고정된 규칙을 나눠 기록했습니다.</span></li>
+        <li><b>병렬 작업</b><span>계약이 정해진 작업만 git worktree로 나눠 AI 작업자 여럿을 동시에 돌립니다.</span></li>
+      </ul>
+          </div>
+          <h4 class="p-sub">사용 기술</h4>
+          <p class="tech-why">AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Java 21, Spring Boot</li><li>PostgreSQL, Redis</li><li>WebSocket</li><li>Kotlin, Compose, Wear OS</li><li>FastAPI (AI)</li><li>Docker Compose, Nginx</li><li>GitLab CI/CD</li><li>Claude Code, Codex</li></ul>
+          <h4 class="p-sub">문제 해결</h4>
+          <div class="case">
+            <h5>그을림을 넣자 머리카락과 눈까지 어두워진 문제</h5>
+            <dl><div><dt>문제</dt><dd>러닝량만큼 아바타 피부가 그을리게 하려 했지만, 셀카로 만든 얼굴은 한 장짜리 그림이라 색을 씌우면 머리카락과 눈까지 함께 어두워졌습니다.</dd></div><div><dt>제안</dt><dd>얼굴을 피부, 눈, 헤어 층으로 나누고, 피부 층에만 몸과 같은 색 보정을 씌우자고 제안했습니다.</dd></div><div><dt>결과</dt><dd>러닝량에 따라 피부만 어두워지고 머리카락과 눈 색은 그대로입니다. 같은 규칙이 프로필, 랭킹의 다른 러너, 기본 캐릭터 얼굴에도 쓰입니다.</dd></div></dl>
+            <p class="verify">러닝량 0, 50, 100에서 피부 픽셀만 어두워지고 머리카락 픽셀은 그대로인지 자동 시험으로 확인했습니다.</p>
+          </div>
         </div></div></div>
       </article>
 
@@ -620,8 +679,24 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
           <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
         </button></h3>
         <div class="p-body" id="p2" role="region" aria-labelledby="p2-h"><div><div class="p-inner">
+          <h4 class="p-sub">개요</h4>
           <dl class="kv">
             <div><dt>범위</dt><dd>현물 거래(지정가, 시장가, 예약 주문, 매칭 엔진), 1~125배 레버리지 선물과 청산 엔진, 보조지표, 자동매매, 백테스트, 리더보드, 커뮤니티와 실시간 채팅</dd></div>
+          </dl>
+          <div class="gallery">
+            <div class="g-head"><b>주요 기능 <span class="g-note">로컬 실행, 데모 데이터</span></b>
+              <div class="g-nav"><button type="button" data-g="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" data-g="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
+            </div>
+            <ul class="shots wide" aria-label="COIP 기능 화면, 가로로 넘겨 볼 수 있습니다">
+              <li><figure><button class="zoom" type="button" aria-label="거래소 화면 크게 보기"><img src="images/coip/exchange.webp" srcset="images/coip/exchange.webp 880w, images/coip/full/exchange.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="거래소 화면. 코인 목록, BTC 캔들 차트와 이동평균선, 호가, 매수 주문 패널" /></button><figcaption><b>거래소</b><span>Upbit 실시간 시세로 차트, 호가, 지정가와 시장가 주문을 처리합니다.</span></figcaption></figure></li>
+              <li><figure><button class="zoom" type="button" aria-label="전략 빌더와 백테스트 화면 크게 보기"><img src="images/coip/backtest.webp" srcset="images/coip/backtest.webp 880w, images/coip/full/backtest.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="전략 편집 화면. 진입과 청산 조건, 30일 백테스트 결과 지표와 자산 곡선, 체결 내역" /></button><figcaption><b>전략 빌더와 백테스트</b><span>지표 조건을 조합해 전략을 만들고 실제 과거 캔들로 수익률, 승률, 최대 낙폭(MDD)을 확인합니다.</span></figcaption></figure></li>
+              <li><figure><button class="zoom" type="button" aria-label="매매 전략 관리 화면 크게 보기"><img src="images/coip/strategy.webp" srcset="images/coip/strategy.webp 880w, images/coip/full/strategy.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="매매 전략 목록 화면. 상태별 개수와 전략 카드의 진입, 청산 조건" /></button><figcaption><b>매매 전략 관리</b><span>전략을 라이브, 일시정지, 초안으로 나눠 관리하고 자동매매를 켭니다.</span></figcaption></figure></li>
+              <li><figure><button class="zoom" type="button" aria-label="투자내역 화면 크게 보기"><img src="images/coip/portfolio.webp" srcset="images/coip/portfolio.webp 880w, images/coip/full/portfolio.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="투자내역 화면. 총 자산, 보유 코인 구성 도넛 차트와 종목별 평가 손익" /></button><figcaption><b>투자내역</b><span>보유 자산 구성, 평균 매수가, 평가 손익을 한 화면에서 봅니다.</span></figcaption></figure></li>
+              <li><figure><button class="zoom" type="button" aria-label="리더보드 화면 크게 보기"><img src="images/coip/leaderboard.webp" srcset="images/coip/leaderboard.webp 880w, images/coip/full/leaderboard.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="리더보드 화면. 1~3위 시상대와 수익률 순위 목록" /></button><figcaption><b>리더보드</b><span>기간별 수익률 순위를 집계해 보여 줍니다.</span></figcaption></figure></li>
+            </ul>
+          </div>
+          <h4 class="p-sub">담당 역할</h4>
+          <dl class="kv">
             <div><dt>구조</dt><dd>페이지는 서버에서 그리고(SSR) 첫 데이터만 REST API(DRF)로 받으며, 실시간 시세와 채팅은 WebSocket(Django Channels)으로 처리했습니다. Upbit API 호출은 프록시 계층으로 모아 캐싱하고, 사용자마다 호출 수를 제한해(토큰 버킷) Upbit의 호출 한도에 대응했습니다.</dd></div>
             <div><dt>AI 활용</dt><dd>AI 작업 규칙과 세션 메모리를 만들고, 보안 리뷰와 작업별 모델 선택을 개발 절차에 넣었습니다.</dd></div>
             <div class="res"><dt>운영</dt><dd>Pod 자동 확장(HPA)과 동시 중단 한도(PDB)로 무중단 배포를 했고, Jenkins에서 테스트(pytest), 이미지 취약점 검사(Trivy), 이미지 빌드(Kaniko)를 거치게 했습니다. staging에는 Spot VM과 예약 실행(CronJob)을 적용했습니다. GCP 결제 기록으로 보면 클러스터 전체 하루 비용이 약 17,500원(적용 전날)에서 약 12,000원(적용 뒤 9일 평균)으로 약 31% 줄었습니다.</dd></div>
@@ -647,85 +722,12 @@ section#career .sec-h { position: static; margin-bottom: 20px; }
             </div>
             <details class="cost-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">날짜</th><th scope="col">하루 비용</th></tr></thead><tbody><tr><td>5월 15일</td><td>17,472원</td></tr><tr><td>5월 16일</td><td>11,252원</td></tr><tr><td>5월 17일</td><td>12,902원</td></tr><tr><td>5월 18일</td><td>12,363원</td></tr><tr><td>5월 19일</td><td>11,761원</td></tr><tr><td>5월 20일</td><td>12,202원</td></tr><tr><td>5월 21일</td><td>12,268원</td></tr><tr><td>5월 22일</td><td>11,951원</td></tr><tr><td>5월 23일</td><td>11,455원</td></tr><tr><td>5월 24일</td><td>11,489원</td></tr><tr><td>5월 25일</td><td>11,591원</td></tr><tr><td>5월 26일</td><td>13,140원</td></tr><tr><td>5월 27일</td><td>12,522원</td></tr><tr><td>5월 28일</td><td>15,038원</td></tr><tr><td>5월 29일</td><td>17,339원</td></tr><tr><td>5월 30일</td><td>15,422원</td></tr><tr><td>5월 31일</td><td>15,712원</td></tr><tr><td>6월 1일</td><td>13,052원</td></tr><tr><td>6월 2일</td><td>14,407원</td></tr><tr><td>6월 3일</td><td>14,226원</td></tr><tr><td>6월 4일</td><td>14,136원</td></tr><tr><td>6월 5일</td><td>13,519원</td></tr><tr><td>6월 6일</td><td>13,378원</td></tr><tr><td>6월 7일</td><td>14,048원</td></tr><tr><td>6월 8일</td><td>14,316원</td></tr><tr><td>6월 9일</td><td>17,011원</td></tr><tr><td>6월 10일</td><td>14,946원</td></tr><tr><td>6월 11일</td><td>14,321원</td></tr><tr><td>6월 12일</td><td>13,613원</td></tr><tr><td>6월 13일</td><td>10,113원</td></tr><tr><td>6월 14일</td><td>10,745원</td></tr><tr><td>6월 15일</td><td>11,084원</td></tr><tr><td>6월 16일</td><td>10,803원</td></tr><tr><td>6월 17일</td><td>10,692원</td></tr><tr><td>6월 18일</td><td>10,830원</td></tr><tr><td>6월 19일</td><td>10,155원</td></tr><tr><td>6월 20일</td><td>9,966원</td></tr><tr><td>6월 21일</td><td>11,400원</td></tr><tr><td>6월 22일</td><td>15,243원</td></tr><tr><td>6월 23일</td><td>16,980원</td></tr><tr><td>6월 24일</td><td>17,620원</td></tr><tr><td>6월 25일</td><td>24,164원</td></tr></tbody></table></details>
           </figure>
-          <div class="gallery">
-            <div class="g-head"><b>주요 기능 <span class="g-note">로컬 실행, 데모 데이터</span></b>
-              <div class="g-nav"><button type="button" data-g="-1" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" data-g="1" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-go"/></svg></button></div>
-            </div>
-            <ul class="shots wide" aria-label="COIP 기능 화면, 가로로 넘겨 볼 수 있습니다">
-              <li><figure><button class="zoom" type="button" aria-label="거래소 화면 크게 보기"><img src="images/coip/exchange.webp" srcset="images/coip/exchange.webp 880w, images/coip/full/exchange.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="거래소 화면. 코인 목록, BTC 캔들 차트와 이동평균선, 호가, 매수 주문 패널" /></button><figcaption><b>거래소</b><span>Upbit 실시간 시세로 차트, 호가, 지정가와 시장가 주문을 처리합니다.</span></figcaption></figure></li>
-              <li><figure><button class="zoom" type="button" aria-label="전략 빌더와 백테스트 화면 크게 보기"><img src="images/coip/backtest.webp" srcset="images/coip/backtest.webp 880w, images/coip/full/backtest.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="전략 편집 화면. 진입과 청산 조건, 30일 백테스트 결과 지표와 자산 곡선, 체결 내역" /></button><figcaption><b>전략 빌더와 백테스트</b><span>지표 조건을 조합해 전략을 만들고 실제 과거 캔들로 수익률, 승률, 최대 낙폭(MDD)을 확인합니다.</span></figcaption></figure></li>
-              <li><figure><button class="zoom" type="button" aria-label="매매 전략 관리 화면 크게 보기"><img src="images/coip/strategy.webp" srcset="images/coip/strategy.webp 880w, images/coip/full/strategy.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="매매 전략 목록 화면. 상태별 개수와 전략 카드의 진입, 청산 조건" /></button><figcaption><b>매매 전략 관리</b><span>전략을 라이브, 일시정지, 초안으로 나눠 관리하고 자동매매를 켭니다.</span></figcaption></figure></li>
-              <li><figure><button class="zoom" type="button" aria-label="투자내역 화면 크게 보기"><img src="images/coip/portfolio.webp" srcset="images/coip/portfolio.webp 880w, images/coip/full/portfolio.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="투자내역 화면. 총 자산, 보유 코인 구성 도넛 차트와 종목별 평가 손익" /></button><figcaption><b>투자내역</b><span>보유 자산 구성, 평균 매수가, 평가 손익을 한 화면에서 봅니다.</span></figcaption></figure></li>
-              <li><figure><button class="zoom" type="button" aria-label="리더보드 화면 크게 보기"><img src="images/coip/leaderboard.webp" srcset="images/coip/leaderboard.webp 880w, images/coip/full/leaderboard.webp 1920w" sizes="(max-width: 720px) 300px, 440px" width="440" height="275" loading="lazy" alt="리더보드 화면. 1~3위 시상대와 수익률 순위 목록" /></button><figcaption><b>리더보드</b><span>기간별 수익률 순위를 집계해 보여 줍니다.</span></figcaption></figure></li>
-            </ul>
-          </div>
-          <p class="tech-why"><b>사용 기술</b>AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
+          <h4 class="p-sub">사용 기술</h4>
+          <p class="tech-why">AI로 개발할 계획이라, AI가 잘 아는 조합을 추천받아 골랐습니다.</p>
           <ul class="stack-tags" aria-label="사용 기술"><li>Django 5.2, DRF</li><li>Channels (ASGI)</li><li>PostgreSQL 16, PgBouncer</li><li>Redis, Celery</li><li>GKE</li><li>Jenkins, Kaniko, Trivy</li></ul>
         </div></div></div>
       </article>
 
-    </div>
-  </section>
-
-  <section id="ai" aria-labelledby="ai-h">
-    <div class="sec-h"><h2 id="ai-h">AI 작업 방식</h2></div>
-    <ol class="steps">
-      <li class="step human"><span class="role">사람</span><b>이슈 선택</b><p>이슈와 관련 문서를 읽고 범위를 정합니다.</p></li>
-      <li class="step human"><span class="role">사람 승인</span><b>계획</b><p>API 계약과 테스트 목록이 완료 조건입니다.</p></li>
-      <li class="step"><span class="role">AI</span><b>TDD 구현</b><p>실패하는 테스트를 먼저 쓰고 통과시킵니다.</p></li>
-      <li class="step"><span class="role">AI</span><b>검증 게이트</b><p>포맷, 빌드, 전체 테스트, AI 리뷰를 통과해야 합니다.</p></li>
-      <li class="step human"><span class="role">사람 승인</span><b>리뷰와 병합</b><p>리뷰 승인 뒤 병합하면 이슈가 자동으로 닫힙니다.</p></li>
-    </ol>
-    <div class="ai-grid solo">
-      <p class="ai-note">작업 범위와 API 계약은 제가 정하고, 구현과 테스트에는 AI를 씁니다. COIP(2명)에서 처음 만든 방식을 런크크(5명)에서 팀 단위로 넓혔습니다.</p>
-      <ul class="ai-list">
-        <li><b>규칙 문서</b><span>AI가 매번 읽는 작업 규칙에 명령, 브랜치, 금지 사항을 정리했습니다.</span></li>
-        <li><b>산출물 스킬</b><span>요구사항, 설계, 테스트, 품질 문서 작성용 스킬을 만들었습니다.</span></li>
-        <li><b>메모리 설계</b><span>작업 중 바뀌는 사실과 고정된 규칙을 나눠 기록했습니다.</span></li>
-        <li><b>병렬 작업</b><span>계약이 정해진 작업만 git worktree로 나눠 AI 작업자 여럿을 동시에 돌립니다.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="cases" aria-labelledby="cases-h">
-    <div class="sec-h"><h2 id="cases-h">문제 해결</h2></div>
-    <div class="cases">
-      <article class="case">
-        <span class="meta">런크크</span>
-        <h3>그을림을 넣자 머리카락과 눈까지 어두워진 문제</h3>
-        <dl><div><dt>문제</dt><dd>러닝량만큼 아바타 피부가 그을리게 하려 했지만, 셀카로 만든 얼굴은 한 장짜리 그림이라 색을 씌우면 머리카락과 눈까지 함께 어두워졌습니다.</dd></div><div><dt>제안</dt><dd>얼굴을 피부, 눈, 헤어 층으로 나누고, 피부 층에만 몸과 같은 색 보정을 씌우자고 제안했습니다.</dd></div><div><dt>결과</dt><dd>러닝량에 따라 피부만 어두워지고 머리카락과 눈 색은 그대로입니다. 같은 규칙이 프로필, 랭킹의 다른 러너, 기본 캐릭터 얼굴에도 쓰입니다.</dd></div></dl>
-        <p class="verify">러닝량 0, 50, 100에서 피부 픽셀만 어두워지고 머리카락 픽셀은 그대로인지 자동 시험으로 확인했습니다.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="career" aria-labelledby="career-h">
-    <div class="two">
-      <div>
-        <div class="sec-h"><h2 id="career-h">이력</h2></div>
-        <ul class="timeline">
-          <li class="win">메타버스 게임 개발 프로젝트 2등<small>2026.09</small><span class="tl-d">「우당탕탕 김밥 지옥」, SSAFY</span></li>
-          <li class="win">교육 성적우수상 3등<small>2026.07</small><span class="tl-d">SSAFY</span></li>
-          <li class="win">암호화폐 모의투자 서비스 개발 프로젝트 최우수상(1등)<small>2026.06</small><span class="tl-d">COIP, SSAFY</span></li>
-          <li>삼성 SW 역량평가 A+<small>2026.02</small></li>
-          <li>삼성 청년SW·AI 아카데미(SSAFY) 15기<small>2026.01 – 2027.01</small></li>
-          <li>(주)알투소프트 대리, SI 백엔드 개발<small>2020.03 – 2025.12</small><span class="tl-d">연구 데이터 플랫폼: 9개 모듈 통합 로그인(SSO). 제조 품질 관리 시스템</span></li>
-          <li>정보처리기사<small>2024.06</small></li>
-          <li>대덕소프트웨어마이스터고 소프트웨어개발과<small>2017 – 2020</small></li>
-        </ul>
-        <p class="legend"><span><i class="w"></i>수상</span><span><i></i>경력, 교육, 자격</span></p>
-      </div>
-      <div>
-        <div class="sec-h"><h2>기술</h2></div>
-        <dl class="stack">
-          <div><dt>언어</dt><dd>Java, Python, Kotlin, TypeScript, SQL</dd></div>
-          <div><dt>백엔드</dt><dd>Spring Boot, JPA, QueryDSL, Django, DRF, Channels, NestJS<span class="use">런크크 회원, 크루, 캐릭터 API(Spring Boot), COIP 주문과 실시간 시세(Django, Channels)</span></dd></div>
-          <div><dt>데이터</dt><dd>PostgreSQL, MariaDB, Oracle, MySQL, Redis</dd></div>
-          <div><dt>인프라</dt><dd>Docker, Kubernetes(GKE), Nginx, Jenkins, GitLab CI/CD<span class="use">런크크 서버 한 대에 운영과 개발 환경 분리(Docker Compose), COIP 무중단 배포(GKE)</span></dd></div>
-          <div><dt>관찰, 테스트</dt><dd>Prometheus, Grafana, pytest, Testcontainers</dd></div>
-          <div><dt>AI 개발</dt><dd>Claude Code, Codex, 에이전트 하네스와 스킬 설계</dd></div>
-        </dl>
-      </div>
     </div>
   </section>
 
