@@ -14,10 +14,9 @@
 <meta property="og:locale" content="ko_KR" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face { font-family: "Pretendard Variable"; src: url("fonts/PretendardVariable.woff2") format("woff2-variations"); font-weight: 45 920; font-display: swap; }
 
 /* ── tokens ─────────────────────────────────────────────── */
 :root {
@@ -43,8 +42,9 @@
   --cta-fg: #fff;
   --cta-btn-fg: #111111;
   --hl: transparent;
-  --f: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --f: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "Hahmlet", "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  --mono: var(--f);
   --r-tag: 4px; --r-btn: 6px; --r-card: 8px; --r-band: 8px;
   --sh-open: none;
   --ease: cubic-bezier(.2,.8,.2,1);
@@ -436,6 +436,12 @@ section > .sec-h { top: 88px; }
 .p-sub { margin-top: 24px; }
 .p-sub:first-child { margin-top: 0; }
 .cta-band { margin-top: 80px; }
+
+/* ── type: Hahmlet for titles, IBM Plex Sans KR for everything else ── */
+.intro-hero .name, .sec-h h2, .p-t b, .p-sub, .sk-n, .case h5, .cta-band h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; }
+.intro-hero .name { font-weight: 700; }
+.timeline small, .facts dd small, .cta-band .addr, .date { font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.statement { font-weight: 300; }
 
 @media (max-width: 960px) {
   .top .menu-btn { display: inline-flex; width: 44px; padding: 0; }
