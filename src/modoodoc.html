@@ -337,6 +337,16 @@ footer a:hover { color: var(--brand-ink); }
 
 /* responsive */
 /* ── editorial layer: big type, no boxes, device frames ──── */
+.intro-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 64px; padding: 96px 0 40px; border-bottom: 2px solid var(--ink); }
+.intro-hero .name { margin: 0; font-size: 80px; line-height: 88px; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
+.statement { margin-top: 28px; font-size: 28px; line-height: 42px; font-weight: 300; letter-spacing: -.02em; color: var(--ink); max-width: 20em; }
+.facts { display: grid; }
+.facts div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line-strong); }
+.facts dt { font-size: 14px; line-height: 24px; font-weight: 700; color: var(--ink); }
+.facts dd { display: grid; font-size: 15px; line-height: 24px; color: var(--body); }
+.facts dd small { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.facts a { color: var(--body); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); width: max-content; max-width: 100%; }
+.facts a:hover { color: var(--ink); text-decoration-color: var(--ink); }
 section { padding-top: 112px; }
 .sec-h h2 { font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.035em; }
 .hero { padding: 80px 0 24px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
@@ -463,6 +473,9 @@ section { padding-top: 112px; }
   .kv div { grid-template-columns: 1fr; gap: 2px; }
   .case h3 { font-size: 20px; line-height: 30px; }
   .p-btn { padding: 20px 0; }
+  .intro-hero { grid-template-columns: 1fr; gap: 32px; padding: 56px 0 32px; }
+  .intro-hero .name { font-size: 52px; line-height: 60px; }
+  .statement { margin-top: 16px; font-size: 21px; line-height: 32px; }
   .p-inner { margin: 0; }
 }
 .product dd a { white-space: nowrap; }
@@ -503,24 +516,18 @@ section { padding-top: 112px; }
 </header>
 
 <main class="wrap" id="main">
-  <div class="hero">
-    <div>
-      <span class="chip"><i aria-hidden="true"></i>Problem Solver (Engineering) 지원</span>
-      <h1>AI 개발 절차를 직접 설계해<br><em>출시까지</em> 가는 백엔드 개발자</h1>
-      <p class="who"><b>이성현</b><span class="meta">SI 백엔드 경력 5년 9개월</span></p>
-      <p class="intro">러닝 앱 런크크를 약 5주 만에 Google Play에 출시했습니다. 5명 팀에서 요구사항과 일정을 정하고, 회원, 크루, 캐릭터 기능과 서버 배포를 맡았습니다.</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">프로젝트 보기<svg class="ic go" aria-hidden="true"><use href="#i-go"/></svg></a>
-        <button class="btn" type="button" data-copy="paulhana6006@gmail.com">이메일 복사<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <a class="btn" href="https://github.com/kktrkkt" target="_blank" rel="noopener">GitHub<svg class="ic out" aria-hidden="true"><use href="#i-out"/></svg></a>
-      </div>
+  <div class="hero intro-hero">
+    <div class="hero-l">
+      <h1 class="name">이성현</h1>
+      <p class="statement">AI가 따를 개발 규칙과 절차를 만들어 팀에 적용하고, PM으로 러닝 앱 런크크를 출시했습니다.</p>
     </div>
-    <aside class="product" aria-label="대표 프로젝트 요약">
-      <img src="images/runkk/home.webp" width="176" height="364" alt="런크크 홈 화면. 내 아바타와 자유런, 배틀런 시작 버튼" />
-      <dl>
-        <div><dt>러닝 대결과 크루 앱</dt><dd><a href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">Google Play에서 보기</a></dd></div>
-      </dl>
-    </aside>
+    <dl class="facts">
+      <div><dt>지원</dt><dd>모두닥 Problem Solver (Engineering) 인턴</dd></div>
+      <div><dt>경력</dt><dd>(주)알투소프트, SI 백엔드 개발<small>2020.03 – 2025.12</small></dd></div>
+      <div><dt>교육</dt><dd>삼성 청년SW·AI 아카데미(SSAFY) 15기<small>2026.01 – 2027.01</small></dd></div>
+      <div><dt>출시</dt><dd><a href="https://play.google.com/store/apps/details?id=com.a207.runkk" target="_blank" rel="noopener">런크크, Google Play</a></dd></div>
+      <div><dt>연락</dt><dd><a href="mailto:paulhana6006@gmail.com">paulhana6006@gmail.com</a><a href="https://github.com/kktrkkt" target="_blank" rel="noopener">github.com/kktrkkt</a></dd></div>
+    </dl>
   </div>
 
   <section id="projects" aria-labelledby="projects-h">
