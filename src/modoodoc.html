@@ -709,13 +709,13 @@ body { line-height: 1.55; }
           </figure>
           <h4 class="p-sub">사용 기술</h4>
           <dl class="kv stack">
-            <div><dt>Java 21, Spring Boot 3.5</dt><dd>팀에 Spring 개발자가 4명 이상 있었습니다.</dd></div>
-            <div><dt>PostgreSQL 17</dt><dd>팀원 3명이 PostgreSQL을 써 본 경험이 있었습니다.</dd></div>
+            <div><dt>Java 21, Spring Boot 3.5</dt><dd>팀원 전원이 SSAFY 공통 과정에서 Spring을 배워, 모두 다룰 수 있는 기술로 백엔드를 구성했습니다.</dd></div>
+            <div><dt>PostgreSQL 17</dt><dd>AI 서버에서 벡터 검색을 쓸 가능성이 있어, 서버와 같은 DB로 확장할 수 있는 PostgreSQL을 골랐습니다. 팀원 3명이 써 본 경험도 있었습니다.</dd></div>
             <div><dt>Redis 8</dt><dd>대결 매칭 대기열과 랭킹 캐시에 썼습니다.</dd></div>
             <div><dt>Kotlin, Jetpack Compose, Wear OS</dt><dd>팀에 Android 개발자는 없었지만, 위치 추적과 워치가 핵심이라 플랫폼 기능을 직접 다루는 네이티브를 골랐습니다. 폰과 워치는 같은 언어로 만들었습니다.</dd></div>
-            <div><dt>Python, FastAPI</dt><dd>AI 팀이 골랐습니다. 이미지 처리와 ML 라이브러리를 쓰기 좋고, 서버를 따로 두어 백엔드와 별도 일정으로 개발했습니다.</dd></div>
-            <div><dt>EC2, Docker Compose, Nginx</dt><dd>SSAFY가 배정한 서버 한 대로 비용 없이 운영했습니다.</dd></div>
-            <div><dt>GitLab CI</dt><dd>이전 프로젝트에서 쓰던 방식을 그대로 썼습니다.</dd></div>
+            <div><dt>Python, FastAPI</dt><dd>AI 담당 2명이 백엔드 일정과 독립적으로 개발하고 배포할 수 있도록, Python과 FastAPI 서버를 따로 두었습니다.</dd></div>
+            <div><dt>EC2, Docker Compose, Nginx</dt><dd>기능 구현을 우선해 서버 구성은 간단하게 했습니다. SSAFY가 배정한 EC2 한 대에 Docker Compose로 올려 비용 없이 운영했습니다.</dd></div>
+            <div><dt>GitLab CI</dt><dd>SSAFY GitLab 저장소에서 바로 돌릴 수 있어 골랐습니다. develop 병합 시 자동 배포, main은 수동 승인 배포로 나눴습니다.</dd></div>
             <div><dt>Kakao 지도 SDK</dt><dd>무료이고 국내 지도 품질이 좋습니다.</dd></div>
           </dl>
           <h4 class="p-sub">핵심 기능</h4>
@@ -776,9 +776,9 @@ body { line-height: 1.55; }
           <h4 class="p-sub">사용 기술</h4>
           <p class="tech-why">일정이 빠듯한 점을 고려해 SSAFY에서 배운 기술과 미리 공부해 둔 기술 중에서 골랐습니다.</p>
           <dl class="kv stack">
-            <div><dt>Django 5.2, DRF</dt><dd>SSAFY에서 배운 기술이라 빠르게 개발할 수 있었습니다.</dd></div>
-            <div><dt>PostgreSQL</dt><dd>잔고와 주문의 거래 정합성이 중요합니다.</dd></div>
-            <div><dt>Django Channels, Redis</dt><dd>코인별 채팅과 Upbit 시세를 여러 워커에서 실시간으로 중계했습니다.</dd></div>
+            <div><dt>Django 5.2, DRF</dt><dd>2명이 현물·선물 거래와 자동매매까지 만들어야 해서, 이미 배운 Django로 개발 속도를 확보했습니다.</dd></div>
+            <div><dt>PostgreSQL</dt><dd>주문이 체결될 때 잔고가 어긋나면 안 되어, 트랜잭션 정합성을 보장하는 PostgreSQL을 골랐습니다.</dd></div>
+            <div><dt>Django Channels, Redis</dt><dd>Django를 그대로 쓰면서 코인별 채팅과 실시간 시세를 WebSocket으로 보내려고 골랐습니다. Redis로 여러 워커가 같은 메시지를 받게 했습니다.</dd></div>
             <div><dt>Celery, Celery Beat</dt><dd>캔들 동기화와 자동매매 평가를 주기적으로 실행했습니다.</dd></div>
             <div><dt>pandas-ta</dt><dd>차트, 자동매매, 백테스트에서 같은 지표 계산을 쓰도록 했습니다.</dd></div>
             <div><dt>GKE</dt><dd>부하에 따라 Pod를 늘리고(HPA) 무중단 배포를 하려고 골랐습니다.</dd></div>
