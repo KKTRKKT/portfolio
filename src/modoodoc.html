@@ -589,6 +589,9 @@ body { line-height: 1.55; }
 }
 .product dd a { white-space: nowrap; }
 @media (max-width: 720px) { .feat thead { display: none; } .feat tbody th { width: auto; } .feat, .feat tbody, .feat tr, .feat th, .feat td { display: block; width: auto; } .feat tr { padding: 14px 0; border-bottom: 1px solid var(--line); } .feat tbody th, .feat td { border: 0; padding: 4px 0; } .feat td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; color: var(--muted); } .skills { grid-template-columns: 1fr; gap: 24px; } .case { padding: 0; } .case dl div + div, .case dl div:last-child { border-top: 0; padding: 12px 0 0; } }
+.kv.stack div { grid-template-columns: 240px minmax(0, 1fr); }
+.tech-why + .kv.stack { margin-top: 12px; }
+@media (max-width: 720px) { .kv.stack div { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 </head>
 <body>
@@ -698,14 +701,23 @@ body { line-height: 1.55; }
           <h4 class="p-sub">담당 역할</h4>
           <dl class="kv">
             <div><dt>맡은 일</dt><dd>PM: 요구사항, 일정, 결정<br>개발: 회원, 크루, 캐릭터, 관리 도구<br>인프라: 서버 한 대에 운영과 개발 환경 분리 배포, CI/CD, 백업과 모니터링, 팀 AI 개발 절차</dd></div>
-            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트가 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득했습니다. 9가지를 모두 반영했고, 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
+            <div><dt>판단</dt><dd>중간 점검에서 컨설턴트님이 9가지 변경을 권했고, 팀원 한 명은 범위를 줄이자고 했습니다. 수상이 목표라면 평가자의 의견을 받는 편이 낫다고 보고 팀을 설득했습니다. 9가지를 모두 반영했고, 늘어난 범위는 배포를 두 번으로 나눠 일정 안에 마쳤습니다.</dd></div>
           </dl>
           <figure class="arch">
             <figcaption class="g-head"><b>서버 구성</b></figcaption>
             <div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 760 400" role="img" aria-label="런크크 서버 구성도. Android 앱 요청이 EC2 한 대의 Nginx로 들어와 443은 운영 api, 8443은 개발 api로 갑니다. 운영과 개발은 각자 PostgreSQL, Redis, AI 서버와 매일 백업을 따로 두고, Prometheus와 Grafana는 함께 씁니다."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahd"/></marker></defs><rect x="290" y="6" width="180" height="36" rx="6" class="bx"/><text x="380.0" y="21.0" class="t">Android 앱</text><text x="380.0" y="37.0" class="ts">운영·개발 빌드</text><rect x="10" y="62" width="740" height="330" rx="10" class="ec2"/><text x="26" y="84" class="tl">EC2 한 대 · 4코어 · 15GiB</text><path d="M380 42 V96" class="ln" marker-end="url(#ah)"/><rect x="300" y="98" width="160" height="46" rx="6" class="bx"/><text x="380.0" y="118.0" class="t">Nginx</text><text x="380.0" y="134.0" class="ts">HTTPS 종료</text><rect x="560" y="98" width="170" height="46" rx="6" class="bx dim"/><text x="645.0" y="118.0" class="t">Prometheus · Grafana</text><text x="645.0" y="134.0" class="ts">두 환경 지표 수집</text><rect x="30" y="186" width="340" height="196" rx="8" class="env"/><text x="44" y="206" class="tl">운영 · main</text><rect x="140" y="220" width="120" height="36" rx="6" class="bx"/><text x="200.0" y="235.0" class="t">api</text><text x="200.0" y="251.0" class="ts">Spring Boot</text><path d="M200 256 V272 H92 V290" class="ln"/><rect x="42" y="290" width="100" height="34" rx="6" class="bx"/><text x="92.0" y="312.0" class="t">PostgreSQL</text><path d="M200 256 V272 H200 V290" class="ln"/><rect x="150" y="290" width="100" height="34" rx="6" class="bx"/><text x="200.0" y="312.0" class="t">Redis</text><path d="M200 256 V272 H308 V290" class="ln"/><rect x="258" y="290" width="100" height="34" rx="6" class="bx"/><text x="308.0" y="312.0" class="t">AI 서버</text><text x="200" y="356" class="ts">매일 백업, 복구 시험</text><rect x="390" y="186" width="340" height="196" rx="8" class="env"/><text x="404" y="206" class="tl">개발 · develop</text><rect x="500" y="220" width="120" height="36" rx="6" class="bx"/><text x="560.0" y="235.0" class="t">api</text><text x="560.0" y="251.0" class="ts">Spring Boot</text><path d="M560 256 V272 H452 V290" class="ln"/><rect x="402" y="290" width="100" height="34" rx="6" class="bx"/><text x="452.0" y="312.0" class="t">PostgreSQL</text><path d="M560 256 V272 H560 V290" class="ln"/><rect x="510" y="290" width="100" height="34" rx="6" class="bx"/><text x="560.0" y="312.0" class="t">Redis</text><path d="M560 256 V272 H668 V290" class="ln"/><rect x="618" y="290" width="100" height="34" rx="6" class="bx"/><text x="668.0" y="312.0" class="t">AI 서버</text><text x="560" y="356" class="ts">매일 백업, 복구 시험</text><path d="M340 144 V164 H200 V218" class="ln" marker-end="url(#ah)"/><text x="262" y="160" class="ts">443</text><path d="M420 144 V164 H560 V218" class="ln" marker-end="url(#ah)"/><text x="498" y="160" class="ts">8443</text></svg></div>
           </figure>
           <h4 class="p-sub">사용 기술</h4>
-          <p class="tech-why">팀에 Spring 개발자가 4명 이상이라 서버는 Spring Boot로 선택했습니다. AI 서버 기술은 AI 팀이 정했고, 팀에 Android 개발자는 없었습니다.</p>
+          <dl class="kv stack">
+            <div><dt>Java 21, Spring Boot 3.5</dt><dd>팀에 Spring 개발자가 4명 이상 있었습니다.</dd></div>
+            <div><dt>PostgreSQL 17</dt><dd>팀원 3명이 PostgreSQL을 써 본 경험이 있었습니다.</dd></div>
+            <div><dt>Redis 8</dt><dd>대결 매칭 대기열과 랭킹 캐시에 썼습니다.</dd></div>
+            <div><dt>Kotlin, Jetpack Compose, Wear OS</dt><dd>팀에 Android 개발자는 없었지만, 위치 추적과 워치가 핵심이라 플랫폼 기능을 직접 다루는 네이티브를 골랐습니다. 폰과 워치는 같은 언어로 만들었습니다.</dd></div>
+            <div><dt>Python, FastAPI</dt><dd>AI 팀이 골랐습니다. 이미지 처리와 ML 라이브러리를 쓰기 좋고, 서버를 따로 두어 백엔드와 별도 일정으로 개발했습니다.</dd></div>
+            <div><dt>EC2, Docker Compose, Nginx</dt><dd>SSAFY가 배정한 서버 한 대로 비용 없이 운영했습니다.</dd></div>
+            <div><dt>GitLab CI</dt><dd>이전 프로젝트에서 쓰던 방식을 그대로 썼습니다.</dd></div>
+            <div><dt>Kakao 지도 SDK</dt><dd>무료이고 국내 지도 품질이 좋습니다.</dd></div>
+          </dl>
           <h4 class="p-sub">핵심 기능</h4>
           <div class="feat-wrap"><table class="feat">
             <thead><tr><th scope="col">기능</th><th scope="col">문제</th><th scope="col">고친 방법</th><th scope="col">결과</th></tr></thead>
@@ -762,7 +774,16 @@ body { line-height: 1.55; }
             <details class="cost-table"><summary>표로 보기</summary><table><thead><tr><th scope="col">날짜</th><th scope="col">하루 비용</th></tr></thead><tbody><tr><td>5월 15일</td><td>17,472원</td></tr><tr><td>5월 16일</td><td>11,252원</td></tr><tr><td>5월 17일</td><td>12,902원</td></tr><tr><td>5월 18일</td><td>12,363원</td></tr><tr><td>5월 19일</td><td>11,761원</td></tr><tr><td>5월 20일</td><td>12,202원</td></tr><tr><td>5월 21일</td><td>12,268원</td></tr><tr><td>5월 22일</td><td>11,951원</td></tr><tr><td>5월 23일</td><td>11,455원</td></tr><tr><td>5월 24일</td><td>11,489원</td></tr><tr><td>5월 25일</td><td>11,591원</td></tr><tr><td>5월 26일</td><td>13,140원</td></tr><tr><td>5월 27일</td><td>12,522원</td></tr><tr><td>5월 28일</td><td>15,038원</td></tr><tr><td>5월 29일</td><td>17,339원</td></tr><tr><td>5월 30일</td><td>15,422원</td></tr><tr><td>5월 31일</td><td>15,712원</td></tr><tr><td>6월 1일</td><td>13,052원</td></tr><tr><td>6월 2일</td><td>14,407원</td></tr><tr><td>6월 3일</td><td>14,226원</td></tr><tr><td>6월 4일</td><td>14,136원</td></tr><tr><td>6월 5일</td><td>13,519원</td></tr><tr><td>6월 6일</td><td>13,378원</td></tr><tr><td>6월 7일</td><td>14,048원</td></tr><tr><td>6월 8일</td><td>14,316원</td></tr><tr><td>6월 9일</td><td>17,011원</td></tr><tr><td>6월 10일</td><td>14,946원</td></tr><tr><td>6월 11일</td><td>14,321원</td></tr><tr><td>6월 12일</td><td>13,613원</td></tr><tr><td>6월 13일</td><td>10,113원</td></tr><tr><td>6월 14일</td><td>10,745원</td></tr><tr><td>6월 15일</td><td>11,084원</td></tr><tr><td>6월 16일</td><td>10,803원</td></tr><tr><td>6월 17일</td><td>10,692원</td></tr><tr><td>6월 18일</td><td>10,830원</td></tr><tr><td>6월 19일</td><td>10,155원</td></tr><tr><td>6월 20일</td><td>9,966원</td></tr></tbody></table></details>
           </figure>
           <h4 class="p-sub">사용 기술</h4>
-          <p class="tech-why">일정이 빠듯한 점을 고려해 SSAFY에서 배운 기술과 미리 공부해 둔 기술 중에서 골랐습니다. 거래는 정합성이 중요해서 DB는 PostgreSQL을 선택했습니다.</p>
+          <p class="tech-why">일정이 빠듯한 점을 고려해 SSAFY에서 배운 기술과 미리 공부해 둔 기술 중에서 골랐습니다.</p>
+          <dl class="kv stack">
+            <div><dt>Django 5.2, DRF</dt><dd>SSAFY에서 배운 기술이라 빠르게 개발할 수 있었습니다.</dd></div>
+            <div><dt>PostgreSQL</dt><dd>잔고와 주문의 거래 정합성이 중요합니다.</dd></div>
+            <div><dt>Django Channels, Redis</dt><dd>코인별 채팅과 Upbit 시세를 여러 워커에서 실시간으로 중계했습니다.</dd></div>
+            <div><dt>Celery, Celery Beat</dt><dd>캔들 동기화와 자동매매 평가를 주기적으로 실행했습니다.</dd></div>
+            <div><dt>pandas-ta</dt><dd>차트, 자동매매, 백테스트에서 같은 지표 계산을 쓰도록 했습니다.</dd></div>
+            <div><dt>GKE</dt><dd>부하에 따라 Pod를 늘리고(HPA) 무중단 배포를 하려고 골랐습니다.</dd></div>
+            <div><dt>Jenkins</dt><dd>테스트, 이미지 취약점 검사, 이미지 빌드를 클러스터 안에서 한 파이프라인으로 실행하려고 골랐습니다.</dd></div>
+          </dl>
           <h4 class="p-sub">핵심 기능</h4>
           <div class="feat-wrap"><table class="feat">
             <thead><tr><th scope="col">기능</th><th scope="col">문제</th><th scope="col">고친 방법</th><th scope="col">결과</th></tr></thead>
