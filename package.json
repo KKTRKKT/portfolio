@@ -4,7 +4,8 @@
   "description": "이성현 · Backend Engineer Portfolio — KISTI · 커미조아 · 수자원공사 케이스 스터디",
   "source": [
     "src/index.html",
-    "src/modoodoc.html"
+    "src/modoodoc.html",
+    "src/nuua.html"
   ],
   "homepage": "https://portfolio.kktrkkt.dev",
   "scripts": {

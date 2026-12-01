@@ -1,0 +1,15 @@
+<style>
+@page { size: A4; margin: 12mm 10mm; }
+@media print {
+  html { zoom: .62; }
+  .p-body > div { overflow: visible !important; }
+  .shots, .arch-scroll { overflow: visible !important; }
+  .shots { grid-auto-flow: row !important; grid-template-columns: repeat(4, 1fr) !important; }
+  .shots img { width: 100% !important; }
+  .shots.wide { grid-template-columns: repeat(2, 1fr) !important; }
+  .chev, .tbl-toggle, details > summary { display: none !important; }
+  .feat tr, .shots li, .arch, .cost, .skill li, .tl li { break-inside: avoid; }
+  h2, h3, .p-btn { break-after: avoid; }
+  #career { break-before: page; margin-top: 0 !important; }
+}
+</style>
